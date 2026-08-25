@@ -89,6 +89,15 @@ IDENTIDAD = {
         "background": MARFIL, "foreground": CACAO,
         "color1": TERRA, "color2": LINO, "color3": ARENA,
     },
+
+    # Horizon deriva el botón primario de `foreground` (cacao) por defecto.
+    # Se reapunta a color1 (terracota) porque terracota es el color de acción:
+    # un botón del mismo café que el texto deja de leerse como "comprá".
+    "palette_primary_button_background": "{{ settings.color_palette.color1 }}",
+    "palette_primary_button_text":       "{{ settings.color_palette.background }}",
+    "palette_primary_button_border":     "{{ settings.color_palette.color1 }}",
+    # Secundario: filete de arena sobre transparente, texto cacao.
+    "palette_secondary_button_border":   "{{ settings.color_palette.color3 }}",
 }
 
 def aplicar_identidad(root):
@@ -196,18 +205,32 @@ def T(html, preset='rte', align='left', maxw='normal', width='100%', color=None,
 def BTN(label, link, style='button'):
     return {"type": "button", "settings": {"label": label, "link": link, "style_class": style}}
 
+def _align(direction, halign, valign):
+    """Horizon lee un par de ajustes distinto según la dirección del contenedor.
+
+    En `row` usa horizontal_alignment / vertical_alignment.
+    En `column` usa las variantes *_flex_direction_column.
+    Se escriben los cuatro: solo se lee el par que corresponde.
+    """
+    return {"horizontal_alignment": halign, "vertical_alignment": valign,
+            "horizontal_alignment_flex_direction_column": halign,
+            "vertical_alignment_flex_direction_column": valign}
+
+
 def GROUP(children, direction='column', gap=12, halign='flex-start', valign='flex-start',
           width=None, bg=None, pad=(0, 0)):
-    s = {"content_direction": direction, "gap": gap, "horizontal_alignment": halign,
-         "vertical_alignment": valign, "padding-block-start": pad[0], "padding-block-end": pad[1]}
+    s = {"content_direction": direction, "gap": gap,
+         **_align(direction, halign, valign),
+         "padding-block-start": pad[0], "padding-block-end": pad[1]}
     if width: s["width"] = width
     if bg:    s["background_color"] = bg
     return {"type": "group", "settings": s, "blocks": children}
 
 def SECTION(children, gap=24, halign='center', pad=(48, 48), bg=None,
             direction='column', width='page-width'):
-    s = {"content_direction": direction, "gap": gap, "horizontal_alignment": halign,
-         "vertical_alignment": "center", "section_width": width,
+    s = {"content_direction": direction, "gap": gap,
+         **_align(direction, halign, "center"),
+         "section_width": width,
          "padding-block-start": pad[0], "padding-block-end": pad[1]}
     if bg: s["background_color"] = bg
     return {"type": "section", "settings": s, "blocks": children}
