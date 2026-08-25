@@ -31,7 +31,8 @@
             "max_width": "none",
             "width": "100%",
             "text_color": "#B85C38"
-          }
+          },
+          "blocks": {}
         },
         "b1_text": {
           "type": "text",
@@ -41,7 +42,8 @@
             "alignment": "center",
             "max_width": "normal",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b2_text": {
           "type": "text",
@@ -51,7 +53,8 @@
             "alignment": "center",
             "max_width": "narrow",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b3_text": {
           "type": "text",
@@ -62,7 +65,8 @@
             "max_width": "normal",
             "width": "100%",
             "text_color": "#2C1A0E"
-          }
+          },
+          "blocks": {}
         },
         "b4_button": {
           "type": "button",
@@ -70,7 +74,8 @@
             "label": "Quiero mi Ritual",
             "link": "shopify://products/el-ritual",
             "style_class": "button"
-          }
+          },
+          "blocks": {}
         },
         "b5_text": {
           "type": "text",
@@ -80,9 +85,18 @@
             "alignment": "center",
             "max_width": "none",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         }
-      }
+      },
+      "block_order": [
+        "b0_text",
+        "b1_text",
+        "b2_text",
+        "b3_text",
+        "b4_button",
+        "b5_text"
+      ]
     },
     "lote": {
       "type": "section",
@@ -106,9 +120,13 @@
             "max_width": "none",
             "width": "100%",
             "text_color": "#B85C38"
-          }
+          },
+          "blocks": {}
         }
-      }
+      },
+      "block_order": [
+        "b0_text"
+      ]
     },
     "beneficios": {
       "type": "section",
@@ -130,7 +148,8 @@
             "alignment": "center",
             "max_width": "normal",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b1_text": {
           "type": "text",
@@ -140,7 +159,8 @@
             "alignment": "center",
             "max_width": "narrow",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b2_group": {
           "type": "group",
@@ -173,7 +193,8 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
@@ -183,7 +204,8 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
@@ -194,9 +216,15 @@
                     "max_width": "none",
                     "width": "100%",
                     "text_color": "#B85C38"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text",
+                "b1_text",
+                "b2_text"
+              ]
             },
             "b1_group": {
               "type": "group",
@@ -218,7 +246,8 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
@@ -228,7 +257,8 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
@@ -239,9 +269,15 @@
                     "max_width": "none",
                     "width": "100%",
                     "text_color": "#B85C38"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text",
+                "b1_text",
+                "b2_text"
+              ]
             },
             "b2_group": {
               "type": "group",
@@ -263,7 +299,8 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
@@ -273,7 +310,8 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
@@ -284,13 +322,29 @@
                     "max_width": "none",
                     "width": "100%",
                     "text_color": "#B85C38"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text",
+                "b1_text",
+                "b2_text"
+              ]
             }
-          }
+          },
+          "block_order": [
+            "b0_group",
+            "b1_group",
+            "b2_group"
+          ]
         }
-      }
+      },
+      "block_order": [
+        "b0_text",
+        "b1_text",
+        "b2_group"
+      ]
     },
     "escalera": {
       "type": "section",
@@ -312,7 +366,8 @@
             "alignment": "center",
             "max_width": "normal",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b1_text": {
           "type": "text",
@@ -322,7 +377,8 @@
             "alignment": "center",
             "max_width": "narrow",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b2_group": {
           "type": "group",
@@ -355,7 +411,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
@@ -365,7 +422,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
@@ -375,7 +433,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b3_text": {
                   "type": "text",
@@ -385,7 +444,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b4_button": {
                   "type": "button",
@@ -393,9 +453,17 @@
                     "label": "Añadir",
                     "link": "shopify://products/el-ritual",
                     "style_class": "button-secondary"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text",
+                "b1_text",
+                "b2_text",
+                "b3_text",
+                "b4_button"
+              ]
             },
             "b1_group": {
               "type": "group",
@@ -419,7 +487,8 @@
                     "max_width": "none",
                     "width": "100%",
                     "text_color": "#B85C38"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
@@ -429,7 +498,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
@@ -439,7 +509,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b3_text": {
                   "type": "text",
@@ -449,7 +520,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b4_text": {
                   "type": "text",
@@ -459,7 +531,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b5_button": {
                   "type": "button",
@@ -467,9 +540,18 @@
                     "label": "Quiero este",
                     "link": "shopify://products/el-ritual",
                     "style_class": "button"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text",
+                "b1_text",
+                "b2_text",
+                "b3_text",
+                "b4_text",
+                "b5_button"
+              ]
             },
             "b2_group": {
               "type": "group",
@@ -492,7 +574,8 @@
                     "max_width": "none",
                     "width": "100%",
                     "text_color": "#B85C38"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
@@ -502,7 +585,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
@@ -512,7 +596,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b3_text": {
                   "type": "text",
@@ -522,7 +607,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b4_text": {
                   "type": "text",
@@ -532,7 +618,8 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b5_button": {
                   "type": "button",
@@ -540,11 +627,25 @@
                     "label": "Añadir",
                     "link": "shopify://products/el-ritual",
                     "style_class": "button-secondary"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text",
+                "b1_text",
+                "b2_text",
+                "b3_text",
+                "b4_text",
+                "b5_button"
+              ]
             }
-          }
+          },
+          "block_order": [
+            "b0_group",
+            "b1_group",
+            "b2_group"
+          ]
         },
         "b3_text": {
           "type": "text",
@@ -554,9 +655,16 @@
             "alignment": "center",
             "max_width": "normal",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         }
-      }
+      },
+      "block_order": [
+        "b0_text",
+        "b1_text",
+        "b2_group",
+        "b3_text"
+      ]
     },
     "ritual": {
       "type": "section",
@@ -580,7 +688,8 @@
             "max_width": "none",
             "width": "100%",
             "text_color": "#B85C38"
-          }
+          },
+          "blocks": {}
         },
         "b1_text": {
           "type": "text",
@@ -590,7 +699,8 @@
             "alignment": "center",
             "max_width": "normal",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b2_group": {
           "type": "group",
@@ -624,7 +734,8 @@
                     "max_width": "none",
                     "width": "100%",
                     "text_color": "#B85C38"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
@@ -634,7 +745,8 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
@@ -644,9 +756,15 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text",
+                "b1_text",
+                "b2_text"
+              ]
             },
             "b1_group": {
               "type": "group",
@@ -669,7 +787,8 @@
                     "max_width": "none",
                     "width": "100%",
                     "text_color": "#B85C38"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
@@ -679,7 +798,8 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
@@ -689,9 +809,15 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text",
+                "b1_text",
+                "b2_text"
+              ]
             },
             "b2_group": {
               "type": "group",
@@ -714,7 +840,8 @@
                     "max_width": "none",
                     "width": "100%",
                     "text_color": "#B85C38"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
@@ -724,7 +851,8 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
@@ -734,11 +862,22 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text",
+                "b1_text",
+                "b2_text"
+              ]
             }
-          }
+          },
+          "block_order": [
+            "b0_group",
+            "b1_group",
+            "b2_group"
+          ]
         },
         "b3_button": {
           "type": "button",
@@ -746,9 +885,16 @@
             "label": "Hacer el test de piel — 40 segundos",
             "link": "shopify://pages/test-de-piel",
             "style_class": "button-secondary"
-          }
+          },
+          "blocks": {}
         }
-      }
+      },
+      "block_order": [
+        "b0_text",
+        "b1_text",
+        "b2_group",
+        "b3_button"
+      ]
     },
     "resenas": {
       "type": "section",
@@ -771,7 +917,8 @@
             "max_width": "none",
             "width": "100%",
             "text_color": "#B85C38"
-          }
+          },
+          "blocks": {}
         },
         "b1_text": {
           "type": "text",
@@ -781,7 +928,8 @@
             "alignment": "center",
             "max_width": "normal",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b2_text": {
           "type": "text",
@@ -791,7 +939,8 @@
             "alignment": "center",
             "max_width": "narrow",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b3_group": {
           "type": "group",
@@ -824,9 +973,13 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text"
+              ]
             },
             "b1_group": {
               "type": "group",
@@ -848,9 +1001,13 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text"
+              ]
             },
             "b2_group": {
               "type": "group",
@@ -872,11 +1029,20 @@
                     "alignment": "center",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text"
+              ]
             }
-          }
+          },
+          "block_order": [
+            "b0_group",
+            "b1_group",
+            "b2_group"
+          ]
         },
         "b4_text": {
           "type": "text",
@@ -886,9 +1052,17 @@
             "alignment": "center",
             "max_width": "narrow",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         }
-      }
+      },
+      "block_order": [
+        "b0_text",
+        "b1_text",
+        "b2_text",
+        "b3_group",
+        "b4_text"
+      ]
     },
     "garantia": {
       "type": "section",
@@ -912,7 +1086,8 @@
             "max_width": "none",
             "width": "100%",
             "text_color": "#B85C38"
-          }
+          },
+          "blocks": {}
         },
         "b1_text": {
           "type": "text",
@@ -922,7 +1097,8 @@
             "alignment": "center",
             "max_width": "narrow",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b2_text": {
           "type": "text",
@@ -932,7 +1108,8 @@
             "alignment": "center",
             "max_width": "narrow",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b3_button": {
           "type": "button",
@@ -940,9 +1117,16 @@
             "label": "Empezar sin riesgo",
             "link": "shopify://products/el-ritual",
             "style_class": "button"
-          }
+          },
+          "blocks": {}
         }
-      }
+      },
+      "block_order": [
+        "b0_text",
+        "b1_text",
+        "b2_text",
+        "b3_button"
+      ]
     },
     "faq": {
       "type": "section",
@@ -964,7 +1148,8 @@
             "alignment": "center",
             "max_width": "normal",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b1_accordion": {
           "type": "accordion",
@@ -989,9 +1174,13 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text"
+              ]
             },
             "b1_accordion_row": {
               "type": "_accordion-row",
@@ -1008,9 +1197,13 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text"
+              ]
             },
             "b2_accordion_row": {
               "type": "_accordion-row",
@@ -1027,9 +1220,13 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text"
+              ]
             },
             "b3_accordion_row": {
               "type": "_accordion-row",
@@ -1046,9 +1243,13 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text"
+              ]
             },
             "b4_accordion_row": {
               "type": "_accordion-row",
@@ -1065,9 +1266,13 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text"
+              ]
             },
             "b5_accordion_row": {
               "type": "_accordion-row",
@@ -1084,13 +1289,29 @@
                     "alignment": "left",
                     "max_width": "none",
                     "width": "100%"
-                  }
+                  },
+                  "blocks": {}
                 }
-              }
+              },
+              "block_order": [
+                "b0_text"
+              ]
             }
-          }
+          },
+          "block_order": [
+            "b0_accordion_row",
+            "b1_accordion_row",
+            "b2_accordion_row",
+            "b3_accordion_row",
+            "b4_accordion_row",
+            "b5_accordion_row"
+          ]
         }
-      }
+      },
+      "block_order": [
+        "b0_text",
+        "b1_accordion"
+      ]
     },
     "cierre": {
       "type": "section",
@@ -1113,7 +1334,8 @@
             "max_width": "none",
             "width": "100%",
             "text_color": "#B85C38"
-          }
+          },
+          "blocks": {}
         },
         "b1_text": {
           "type": "text",
@@ -1123,7 +1345,8 @@
             "alignment": "center",
             "max_width": "normal",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         },
         "b2_button": {
           "type": "button",
@@ -1131,7 +1354,8 @@
             "label": "Quiero mi Ritual",
             "link": "shopify://products/el-ritual",
             "style_class": "button"
-          }
+          },
+          "blocks": {}
         },
         "b3_text": {
           "type": "text",
@@ -1141,9 +1365,16 @@
             "alignment": "center",
             "max_width": "none",
             "width": "100%"
-          }
+          },
+          "blocks": {}
         }
-      }
+      },
+      "block_order": [
+        "b0_text",
+        "b1_text",
+        "b2_button",
+        "b3_text"
+      ]
     }
   },
   "order": [

@@ -213,13 +213,25 @@ def SECTION(children, gap=24, halign='center', pad=(48, 48), bg=None,
     return {"type": "section", "settings": s, "blocks": children}
 
 def _num(blocks):
+    """Convierte listas en el par (dict de bloques, orden) que espera Shopify.
+
+    CRÍTICO: Shopify NO renderiza un bloque que no esté listado en el
+    `block_order` de su padre. Sin esto las secciones salen como bandas de
+    color vacías: los ajustes de la sección se aplican, el contenido no.
+    """
     out = collections.OrderedDict()
+    orden = []
     for i, b in enumerate(blocks):
         b = dict(b)
-        if 'blocks' in b:
-            b['blocks'] = _num(b['blocks'])
-        out[f"b{i}_{b['type'].strip('_').replace('-', '_')}"] = b
-    return out
+        hijos = b.get('blocks')
+        if hijos:
+            b['blocks'], b['block_order'] = _num(hijos)
+        else:
+            b['blocks'] = {}
+        clave = f"b{i}_{b['type'].strip('_').replace('-', '_')}"
+        out[clave] = b
+        orden.append(clave)
+    return out, orden
 
 def home():
     S = collections.OrderedDict()
@@ -406,7 +418,7 @@ def home():
     secciones = collections.OrderedDict()
     for k, sec in S.items():
         sec = dict(sec)
-        sec['blocks'] = _num(sec['blocks'])
+        sec['blocks'], sec['block_order'] = _num(sec['blocks'])
         secciones[k] = sec
     return {"sections": secciones, "order": list(S.keys())}
 
