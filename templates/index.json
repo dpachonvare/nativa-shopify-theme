@@ -1041,7 +1041,7 @@
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Tenemos stock propio en Colombia, España, Estados Unidos y Australia, así que en esos cuatro países el envío sale local: llega en 3 a 5 días hábiles y cuesta lo que cuesta un envío nacional, no uno internacional. Al resto del mundo también enviamos. El precio se muestra en tu moneda y el costo exacto aparece en el checkout antes de pagar.</p>",
+                    "text": "<p>Hoy despachamos desde bodega propia en Australia y Colombia: en esos dos países el envío es nacional, llega en 3 a 5 días hábiles y cuesta lo que cuesta un envío local, no uno internacional. Al resto del mundo, España y Estados Unidos incluidos, enviamos desde Australia. El precio se muestra en tu moneda y el costo exacto del envío aparece en el checkout antes de que pagues, siempre.</p>",
                     "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
