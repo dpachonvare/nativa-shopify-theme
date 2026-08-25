@@ -1,0 +1,68 @@
+/* ============================================================
+   NATIVA — capa de marca sobre Horizon
+   Los colores vivos salen de la paleta del tema (editables desde
+   el editor). Aquí van los tokens propios y las decisiones
+   editoriales que Horizon no expone como ajuste.
+   ============================================================ */
+
+:root {
+  --cacao:      #2C1A0E;
+  --terracota:  #B85C38;
+  --arena:      #D9C4A8;
+  --lino:       #EDE3D5;
+  --marfil:     #F5EFE6;
+  --sienna-logo:#834926;   /* tinta del logotipo, NO es color de acción */
+
+  --text-secondary: #6B5344;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.13rem);
+  --step-1:  clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2:  clamp(1.6rem, 1.4rem + 1vw, 2.25rem);
+  --step-3:  clamp(2rem, 1.6rem + 2vw, 3.5rem);
+  --step-4:  clamp(2.5rem, 1.8rem + 3.5vw, 5.5rem);
+
+  --space-2xs: 0.5rem;  --space-xs: 0.75rem;
+  --space-s:   1rem;    --space-m:  1.5rem;
+  --space-l:   2.5rem;  --space-xl: 4rem;
+  --space-2xl: 6rem;    --space-3xl: 9rem;
+  --measure: 68ch;
+}
+
+/* Sin sombras: en paleta cálida ensucian el color. La profundidad
+   viene del cambio de superficie marfil → lino → arena. */
+:root { --color-shadow-rgb: 44 26 14; }
+.shadow, [class*='--shadow'] { box-shadow: none !important; }
+
+/* Medida de lectura. Renglones largos son la razón más común de que
+   un sitio de belleza se lea amateur. */
+.rte p, .prose p, .nativa-measure { max-width: var(--measure); }
+
+.button, button.button, a.button { letter-spacing: 0.02em; }
+
+/* Marcador de paso del ritual — dispositivo recurrente que hace que
+   ROCÍO y AURA se lean como un sistema y no como dos productos. */
+.nativa-step { display: flex; align-items: baseline; gap: var(--space-s);
+  margin-block-end: var(--space-s); }
+.nativa-step__num { font-family: var(--font-h2--family, serif);
+  font-size: var(--step-1); color: var(--terracota); line-height: 1; }
+.nativa-step__rule { flex: 1 1 auto; height: 1px; background: var(--terracota); opacity: .45; }
+.nativa-step__label { font-size: var(--step--1); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--text-secondary); }
+
+.nativa-muted { color: var(--text-secondary); font-size: var(--step--1); }
+
+/* Barra de envío gratis. Sin cuenta regresiva ni "quedan 3": la
+   escasez del sitio son las 350 unidades reales del MOQ. */
+.nativa-shipbar { background: var(--lino); color: var(--cacao);
+  padding: var(--space-2xs) var(--space-s); font-size: var(--step--1); text-align: center; }
+.nativa-shipbar strong { color: var(--terracota); font-weight: 600; }
+
+/* Reseñas pendientes: vacías y marcadas a propósito. La FTC sanciona
+   reseñas inventadas (16 CFR 465). */
+.nativa-review-slot { border: 1px dashed var(--arena); padding: var(--space-m);
+  color: var(--text-secondary); font-size: var(--step--1); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
