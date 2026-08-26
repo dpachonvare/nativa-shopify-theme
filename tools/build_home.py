@@ -510,8 +510,25 @@ def verificar_anidamiento(root, doc, verbose=True):
         for ruta, t in fallos: print(f"    {ruta}: el padre no admite `{t}`")
     return fallos
 
+def verificar_rangos(root, verbose=True):
+    """Shopify rechaza en silencio un archivo cuyo ajuste `range` tenga más de 101 pasos ((max-min)/step)."""
+    import glob
+    fallos = []
+    for f in glob.glob(os.path.join(root, 'blocks', 'nativa-*.liquid')) + glob.glob(os.path.join(root, 'sections', 'nativa-*.liquid')):
+        m = re.search(r'\{%\s*schema\s*%\}(.*?)\{%\s*endschema\s*%\}', open(f, encoding='utf-8').read(), re.S)
+        if not m: continue
+        for st in json.loads(m.group(1)).get('settings', []):
+            if st.get('type') == 'range':
+                pasos = (st['max'] - st['min']) / st.get('step', 1)
+                if pasos > 101: fallos.append((os.path.basename(f), st['id'], pasos))
+    if verbose:
+        print(f"Rangos: {'todos con <= 101 pasos OK' if not fallos else str(len(fallos)) + ' INVALIDOS'}")
+        for f, i, p in fallos: print(f"    {f} `{i}`: {p:.0f} pasos (Shopify descarta el archivo entero)")
+    return fallos
+
 def main(root=ROOT):
     doc = home()
+    if verificar_rangos(root): sys.exit("Build detenido.")
     fallos = verificar_contraste(doc); invalidos = verificar_esquema(root, doc); anid = verificar_anidamiento(root, doc)
     if fallos or invalidos or anid: sys.exit("Build detenido.")
     p = os.path.join(root, 'templates/index.json')
