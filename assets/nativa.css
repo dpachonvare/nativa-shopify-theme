@@ -1,8 +1,8 @@
 /* ============================================================
    NATIVA — capa de marca sobre Horizon
    Los colores vivos salen de la paleta del tema (editables desde
-   el editor). Aquí van los tokens propios y las decisiones
-   editoriales que Horizon no expone como ajuste.
+   el editor). Aqui van los tokens propios, las decisiones
+   editoriales que Horizon no expone como ajuste, y el movimiento.
    ============================================================ */
 
 :root {
@@ -12,7 +12,7 @@
   --arena:      #D9C4A8;
   --lino:       #EDE3D5;
   --marfil:     #F5EFE6;
-  --sienna-logo:#834926;   /* tinta del logotipo, NO es color de acción */
+  --sienna-logo:#834926;   /* tinta del logotipo, NO es color de accion */
 
   --text-secondary: #6B5344;
 
@@ -28,21 +28,24 @@
   --space-l:   2.5rem;  --space-xl: 4rem;
   --space-2xl: 6rem;    --space-3xl: 9rem;
   --measure: 68ch;
+
+  --nativa-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Sin sombras: en paleta cálida ensucian el color. La profundidad
-   viene del cambio de superficie marfil → lino → arena. */
+/* Sin sombras: en paleta calida ensucian el color. La profundidad
+   viene del cambio de superficie marfil -> lino -> arena, y ahora
+   tambien del cambio de superficie a fotografia. */
 :root { --color-shadow-rgb: 44 26 14; }
 .shadow, [class*='--shadow'] { box-shadow: none !important; }
 
-/* Medida de lectura. Renglones largos son la razón más común de que
+/* Medida de lectura. Renglones largos son la razon mas comun de que
    un sitio de belleza se lea amateur. */
 .rte p, .prose p, .nativa-measure { max-width: var(--measure); }
 
 .button, button.button, a.button { letter-spacing: 0.02em; }
 
 /* Marcador de paso del ritual — dispositivo recurrente que hace que
-   ROCÍO y AURA se lean como un sistema y no como dos productos. */
+   ROCIO y AURA se lean como un sistema y no como dos productos. */
 .nativa-step { display: flex; align-items: baseline; gap: var(--space-s);
   margin-block-end: var(--space-s); }
 .nativa-step__num { font-family: var(--font-h2--family, serif);
@@ -53,16 +56,100 @@
 
 .nativa-muted { color: var(--text-secondary); font-size: var(--step--1); }
 
-/* Barra de envío gratis. Sin cuenta regresiva ni "quedan 3": la
-   escasez del sitio son las 350 unidades reales del MOQ. */
+/* Barra de envio gratis. Sin cuenta regresiva ni "quedan 3": la
+   escasez del sitio son las 1.000 unidades reales del primer lote. */
 .nativa-shipbar { background: var(--lino); color: var(--cacao);
   padding: var(--space-2xs) var(--space-s); font-size: var(--step--1); text-align: center; }
 .nativa-shipbar strong { color: var(--terracota); font-weight: 600; }
 
-/* Reseñas pendientes: vacías y marcadas a propósito. La FTC sanciona
-   reseñas inventadas (16 CFR 465). */
+/* Resenas pendientes: vacias y marcadas a proposito. La FTC sanciona
+   resenas inventadas (16 CFR 465). */
 .nativa-review-slot { border: 1px dashed var(--arena); padding: var(--space-m);
   color: var(--text-secondary); font-size: var(--step--1); text-align: center; }
+
+/* ============================================================
+   MOVIMIENTO
+   Doctrina: el estado terminado es el que se escribe por defecto.
+   Toda la animacion vive dentro de @supports + prefers-reduced-motion,
+   asi que si el navegador no la entiende (Firefox hoy) o la persona
+   pidio menos movimiento, la pagina queda completa y comprable.
+   Cero JavaScript: animation-timeline corre en el hilo del compositor
+   y no compite con los scripts de Shopify.
+   ============================================================ */
+
+/* Transicion entre paginas: una linea, sin framework, sin bundle.
+   Los navegadores que no la soportan navegan normal. */
+@view-transition { navigation: auto; }
+
+@keyframes nativa-reveal {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* Un reveal por bloque de primer nivel: marca el ritmo de lectura,
+       no llama la atencion sobre si mismo. */
+    .section-content-wrapper > * {
+      animation: nativa-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 8% entry 55%;
+    }
+
+    /* El hero y la banda del lote NUNCA se animan: son lo primero que
+       se pinta y el LCP es la metrica que mas pesa en la conversion. */
+    #shopify-section-hero .section-content-wrapper > *,
+    #shopify-section-lote .section-content-wrapper > * {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Momento 3 de la doctrina: el orden ES el producto. ROCIO aparece
+       y despues AURA, con el desfase escrito en el rango, no en un
+       setTimeout. Se anima cada tarjeta y no el grupo que las contiene,
+       para que las opacidades no se multipliquen. */
+    #shopify-section-productos .section-content-wrapper > .group-block,
+    #shopify-section-beneficios .section-content-wrapper > .group-block,
+    #shopify-section-escalera .section-content-wrapper > .group-block,
+    #shopify-section-ritual .section-content-wrapper > .group-block {
+      animation: none; opacity: 1; transform: none;
+    }
+    #shopify-section-productos .layout-panel-flex--row > *,
+    #shopify-section-beneficios .layout-panel-flex--row > *,
+    #shopify-section-ritual .layout-panel-flex--row > *,
+    #shopify-section-escalera .layout-panel-flex--row > * {
+      animation: nativa-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 8% entry 55%;
+    }
+    #shopify-section-productos .layout-panel-flex--row > *:nth-child(2),
+    #shopify-section-beneficios .layout-panel-flex--row > *:nth-child(2),
+    #shopify-section-ritual .layout-panel-flex--row > *:nth-child(2),
+    #shopify-section-escalera .layout-panel-flex--row > *:nth-child(2) {
+      animation-range: entry 14% entry 61%;
+    }
+    #shopify-section-beneficios .layout-panel-flex--row > *:nth-child(3),
+    #shopify-section-ritual .layout-panel-flex--row > *:nth-child(3),
+    #shopify-section-escalera .layout-panel-flex--row > *:nth-child(3) {
+      animation-range: entry 20% entry 67%;
+    }
+  }
+}
+
+/* Micro-interaccion: la foto respira al pasar el cursor. Solo transform,
+   que no obliga al navegador a recalcular el layout. 320 ms, dentro del
+   rango de micro-interaccion (200-400 ms). */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .nativa-foto-viva { overflow: hidden; }
+  .nativa-foto-viva img { transition: transform 320ms var(--nativa-ease); }
+  .nativa-foto-viva:hover img { transform: scale(1.03); }
+}
+
+/* La foto nunca lleva esquina redondeada ni filete: el recorte es
+   el borde. */
+.image-block img { border-radius: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

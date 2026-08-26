@@ -48,6 +48,11 @@
     {% endif %}
 
     {{ content_for_header }}
+  
+  {%- comment -%} NATIVA: prerender de las fichas de producto {%- endcomment -%}
+  <script type="speculationrules">
+    {"prerender":[{"where":{"href_matches":"/products/*"},"eagerness":"moderate"}]}
+  </script>
   </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">

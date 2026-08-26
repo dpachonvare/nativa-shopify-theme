@@ -12,92 +12,138 @@
     "hero": {
       "type": "section",
       "settings": {
-        "content_direction": "column",
-        "gap": 20,
+        "content_direction": "row",
+        "gap": 44,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
         "section_width": "page-width",
-        "padding-block-start": 72,
-        "padding-block-end": 56,
+        "section_height": "",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
         "background_color": "#F5EFE6"
       },
       "blocks": {
-        "b0_text": {
-          "type": "text",
+        "b0_image": {
+          "type": "image",
           "settings": {
-            "text": "<p>El Ritual NATIVA · 2 pasos</p>",
-            "type_preset": "h6",
-            "alignment": "center",
-            "max_width": "none",
-            "width": "100%",
-            "text_color": "#9F4A2C"
+            "image": "shopify://shop_images/nativa-hero.jpg",
+            "image_ratio": "portrait",
+            "width": "46%",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "border": "none",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {}
         },
-        "b1_text": {
-          "type": "text",
+        "b1_group": {
+          "type": "group",
           "settings": {
-            "text": "<p>Luminosidad que se construye</p>",
-            "type_preset": "h1",
-            "alignment": "center",
-            "max_width": "normal",
-            "width": "100%"
+            "content_direction": "column",
+            "gap": 18,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "padding-block-start": 40,
+            "padding-block-end": 40,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "width": "54%"
           },
-          "blocks": {}
-        },
-        "b2_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>ROCÍO hidrata y prepara. AURA acompaña un tono más parejo y la defensa diaria frente al sol y la contaminación. Cinco minutos al día — el resto lo hace la constancia.</p>",
-            "type_preset": "paragraph",
-            "alignment": "center",
-            "max_width": "narrow",
-            "width": "100%"
+          "blocks": {
+            "b0_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>El Ritual NATIVA · 2 pasos</p>",
+                "type_preset": "h6",
+                "alignment": "left",
+                "max_width": "none",
+                "width": "100%",
+                "text_color": "#9F4A2C"
+              },
+              "blocks": {}
+            },
+            "b1_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Luminosidad que se construye</p>",
+                "type_preset": "h1",
+                "alignment": "left",
+                "max_width": "normal",
+                "width": "100%"
+              },
+              "blocks": {}
+            },
+            "b2_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>ROCÍO hidrata y prepara. AURA acompaña un tono más parejo y la defensa diaria frente al sol y la contaminación. Cinco minutos al día — el resto lo hace la constancia.</p>",
+                "type_preset": "paragraph",
+                "alignment": "left",
+                "max_width": "normal",
+                "width": "100%"
+              },
+              "blocks": {}
+            },
+            "b3_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p><strong>El Ritual completo · ROCÍO 120 ml + AURA 50 ml</strong></p>",
+                "type_preset": "paragraph",
+                "alignment": "left",
+                "max_width": "normal",
+                "width": "100%",
+                "text_color": "#2C1A0E"
+              },
+              "blocks": {}
+            },
+            "b4_button": {
+              "type": "button",
+              "settings": {
+                "label": "Quiero mi Ritual",
+                "link": "shopify://products/el-ritual",
+                "style_class": "button"
+              },
+              "blocks": {}
+            },
+            "b5_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Envío gratis · 30 días de garantía · Pago seguro</p>",
+                "type_preset": "h6",
+                "alignment": "left",
+                "max_width": "none",
+                "width": "100%"
+              },
+              "blocks": {}
+            }
           },
-          "blocks": {}
-        },
-        "b3_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p><strong>El Ritual completo · ROCÍO 120 ml + AURA 50 ml</strong></p>",
-            "type_preset": "paragraph",
-            "alignment": "center",
-            "max_width": "normal",
-            "width": "100%",
-            "text_color": "#2C1A0E"
-          },
-          "blocks": {}
-        },
-        "b4_button": {
-          "type": "button",
-          "settings": {
-            "label": "Quiero mi Ritual",
-            "link": "shopify://products/el-ritual",
-            "style_class": "button"
-          },
-          "blocks": {}
-        },
-        "b5_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Envío gratis · 30 días de garantía · Pago seguro</p>",
-            "type_preset": "h6",
-            "alignment": "center",
-            "max_width": "none",
-            "width": "100%"
-          },
-          "blocks": {}
+          "block_order": [
+            "b0_text",
+            "b1_text",
+            "b2_text",
+            "b3_text",
+            "b4_button",
+            "b5_text"
+          ]
         }
       },
       "block_order": [
-        "b0_text",
-        "b1_text",
-        "b2_text",
-        "b3_text",
-        "b4_button",
-        "b5_text"
+        "b0_image",
+        "b1_group"
       ]
     },
     "lote": {
@@ -109,7 +155,9 @@
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
         "section_width": "page-width",
+        "section_height": "",
         "padding-block-start": 14,
         "padding-block-end": 14,
         "background_color": "#EDE3D5"
@@ -118,7 +166,7 @@
         "b0_text": {
           "type": "text",
           "settings": {
-            "text": "<p>Primer lote limitado a 350 unidades</p>",
+            "text": "<p>Primer lote limitado a 1.000 unidades</p>",
             "type_preset": "h6",
             "alignment": "center",
             "max_width": "none",
@@ -132,38 +180,41 @@
         "b0_text"
       ]
     },
-    "beneficios": {
+    "productos": {
       "type": "section",
       "settings": {
         "content_direction": "column",
-        "gap": 32,
+        "gap": 36,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
         "section_width": "page-width",
-        "padding-block-start": 64,
-        "padding-block-end": 40
+        "section_height": "",
+        "padding-block-start": 72,
+        "padding-block-end": 64
       },
       "blocks": {
         "b0_text": {
           "type": "text",
           "settings": {
-            "text": "<p>Tres cosas que vas a notar</p>",
-            "type_preset": "h2",
+            "text": "<p>Los dos pasos</p>",
+            "type_preset": "h6",
             "alignment": "center",
-            "max_width": "normal",
-            "width": "100%"
+            "max_width": "none",
+            "width": "100%",
+            "text_color": "#9F4A2C"
           },
           "blocks": {}
         },
         "b1_text": {
           "type": "text",
           "settings": {
-            "text": "<p>Cada beneficio tiene un activo detrás. Nada está por decoración.</p>",
-            "type_preset": "paragraph",
+            "text": "<p>Uno prepara. El otro protege.</p>",
+            "type_preset": "h2",
             "alignment": "center",
-            "max_width": "narrow",
+            "max_width": "normal",
             "width": "100%"
           },
           "blocks": {}
@@ -172,27 +223,295 @@
           "type": "group",
           "settings": {
             "content_direction": "row",
-            "gap": 36,
+            "gap": 40,
             "horizontal_alignment": "center",
             "vertical_alignment": "flex-start",
             "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "flex-start",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
             "padding-block-start": 0,
-            "padding-block-end": 0
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {
             "b0_group": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
-                "gap": 8,
+                "gap": 12,
                 "horizontal_alignment": "flex-start",
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
-                "width": "33%"
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "width": "50%"
+              },
+              "blocks": {
+                "b0_image": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/nativa-rocio.jpg",
+                    "image_ratio": "portrait",
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fit",
+                    "border": "none",
+                    "border_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "b1_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>ROCÍO</p>",
+                    "type_preset": "h3",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "100%"
+                  },
+                  "blocks": {}
+                },
+                "b2_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Tónico lácteo hidratante · 120 ml</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "100%",
+                    "text_color": "#9F4A2C"
+                  },
+                  "blocks": {}
+                },
+                "b3_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Agua de arroz fermentada como base. Textura lechosa que absorbe en 30 segundos y deja la piel lista, sin sensación pegajosa.</p>",
+                    "type_preset": "paragraph",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "100%"
+                  },
+                  "blocks": {}
+                },
+                "b4_button": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Ver ROCÍO",
+                    "link": "shopify://products/rocio",
+                    "style_class": "button-secondary"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "b0_image",
+                "b1_text",
+                "b2_text",
+                "b3_text",
+                "b4_button"
+              ]
+            },
+            "b1_group": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 12,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "flex-start",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "width": "50%"
+              },
+              "blocks": {
+                "b0_image": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/nativa-aura.jpg",
+                    "image_ratio": "portrait",
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fit",
+                    "border": "none",
+                    "border_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "b1_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>AURA</p>",
+                    "type_preset": "h3",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "100%"
+                  },
+                  "blocks": {}
+                },
+                "b2_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Sérum de luminosidad y defensa diaria · 50 ml</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "100%",
+                    "text_color": "#9F4A2C"
+                  },
+                  "blocks": {}
+                },
+                "b3_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Ácido tranexámico, alfa arbutina, niacinamida y ectoína, en envase airless que protege los activos de la luz.</p>",
+                    "type_preset": "paragraph",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "100%"
+                  },
+                  "blocks": {}
+                },
+                "b4_button": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Ver AURA",
+                    "link": "shopify://products/aura",
+                    "style_class": "button-secondary"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "b0_image",
+                "b1_text",
+                "b2_text",
+                "b3_text",
+                "b4_button"
+              ]
+            }
+          },
+          "block_order": [
+            "b0_group",
+            "b1_group"
+          ]
+        }
+      },
+      "block_order": [
+        "b0_text",
+        "b1_text",
+        "b2_group"
+      ]
+    },
+    "beneficios": {
+      "type": "section",
+      "settings": {
+        "content_direction": "row",
+        "gap": 44,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
+        "section_width": "page-width",
+        "section_height": "",
+        "padding-block-start": 72,
+        "padding-block-end": 72,
+        "background_color": "#EDE3D5"
+      },
+      "blocks": {
+        "b0_image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/nativa-textura.jpg",
+            "image_ratio": "portrait",
+            "width": "40%",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "border": "none",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "b1_group": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 28,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "width": "60%"
+          },
+          "blocks": {
+            "b0_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Tres cosas que vas a notar</p>",
+                "type_preset": "h2",
+                "alignment": "left",
+                "max_width": "normal",
+                "width": "100%"
+              },
+              "blocks": {}
+            },
+            "b1_group": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 6,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "flex-start",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {
                 "b0_text": {
@@ -236,18 +555,22 @@
                 "b2_text"
               ]
             },
-            "b1_group": {
+            "b2_group": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
-                "gap": 8,
+                "gap": 6,
                 "horizontal_alignment": "flex-start",
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
-                "width": "33%"
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {
                 "b0_text": {
@@ -291,18 +614,22 @@
                 "b2_text"
               ]
             },
-            "b2_group": {
+            "b3_group": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
-                "gap": 8,
+                "gap": 6,
                 "horizontal_alignment": "flex-start",
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
-                "width": "33%"
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {
                 "b0_text": {
@@ -348,16 +675,16 @@
             }
           },
           "block_order": [
-            "b0_group",
+            "b0_text",
             "b1_group",
-            "b2_group"
+            "b2_group",
+            "b3_group"
           ]
         }
       },
       "block_order": [
-        "b0_text",
-        "b1_text",
-        "b2_group"
+        "b0_image",
+        "b1_group"
       ]
     },
     "escalera": {
@@ -369,9 +696,11 @@
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
         "section_width": "page-width",
-        "padding-block-start": 56,
-        "padding-block-end": 56
+        "section_height": "",
+        "padding-block-start": 72,
+        "padding-block-end": 72
       },
       "blocks": {
         "b0_text": {
@@ -405,8 +734,13 @@
             "vertical_alignment": "flex-start",
             "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "flex-start",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
             "padding-block-start": 0,
-            "padding-block-end": 0
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {
             "b0_group": {
@@ -418,8 +752,13 @@
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "center",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 28,
                 "padding-block-end": 28,
+                "padding-inline-start": 20,
+                "padding-inline-end": 20,
                 "width": "33%"
               },
               "blocks": {
@@ -494,8 +833,13 @@
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "center",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 28,
                 "padding-block-end": 28,
+                "padding-inline-start": 20,
+                "padding-inline-end": 20,
                 "width": "33%",
                 "background_color": "#EDE3D5"
               },
@@ -584,8 +928,13 @@
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "center",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 28,
                 "padding-block-end": 28,
+                "padding-inline-start": 20,
+                "padding-inline-end": 20,
                 "width": "33%"
               },
               "blocks": {
@@ -693,66 +1042,77 @@
     "ritual": {
       "type": "section",
       "settings": {
-        "content_direction": "column",
-        "gap": 32,
+        "content_direction": "row",
+        "gap": 44,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
         "section_width": "page-width",
-        "padding-block-start": 56,
-        "padding-block-end": 56,
-        "background_color": "#EDE3D5"
+        "section_height": "",
+        "padding-block-start": 72,
+        "padding-block-end": 72
       },
       "blocks": {
-        "b0_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Cinco minutos</p>",
-            "type_preset": "h6",
-            "alignment": "center",
-            "max_width": "none",
-            "width": "100%",
-            "text_color": "#9F4A2C"
-          },
-          "blocks": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Tan simple que no se te olvida</p>",
-            "type_preset": "h2",
-            "alignment": "center",
-            "max_width": "normal",
-            "width": "100%"
-          },
-          "blocks": {}
-        },
-        "b2_group": {
+        "b0_group": {
           "type": "group",
           "settings": {
-            "content_direction": "row",
-            "gap": 36,
-            "horizontal_alignment": "center",
-            "vertical_alignment": "flex-start",
-            "horizontal_alignment_flex_direction_column": "center",
-            "vertical_alignment_flex_direction_column": "flex-start",
+            "content_direction": "column",
+            "gap": 24,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
             "padding-block-start": 0,
-            "padding-block-end": 0
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "width": "55%"
           },
           "blocks": {
-            "b0_group": {
+            "b0_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Cinco minutos</p>",
+                "type_preset": "h6",
+                "alignment": "left",
+                "max_width": "none",
+                "width": "100%",
+                "text_color": "#9F4A2C"
+              },
+              "blocks": {}
+            },
+            "b1_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Tan simple que no se te olvida</p>",
+                "type_preset": "h2",
+                "alignment": "left",
+                "max_width": "normal",
+                "width": "100%"
+              },
+              "blocks": {}
+            },
+            "b2_group": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
-                "gap": 8,
+                "gap": 6,
                 "horizontal_alignment": "flex-start",
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
-                "width": "33%"
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {
                 "b0_text": {
@@ -796,18 +1156,22 @@
                 "b2_text"
               ]
             },
-            "b1_group": {
+            "b3_group": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
-                "gap": 8,
+                "gap": 6,
                 "horizontal_alignment": "flex-start",
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
-                "width": "33%"
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {
                 "b0_text": {
@@ -851,18 +1215,22 @@
                 "b2_text"
               ]
             },
-            "b2_group": {
+            "b4_group": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
-                "gap": 8,
+                "gap": 6,
                 "horizontal_alignment": "flex-start",
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
-                "width": "33%"
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {
                 "b0_text": {
@@ -905,20 +1273,106 @@
                 "b1_text",
                 "b2_text"
               ]
+            },
+            "b5_button": {
+              "type": "button",
+              "settings": {
+                "label": "Hacer el test de piel — 40 segundos",
+                "link": "shopify://pages/test-de-piel",
+                "style_class": "button-secondary"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
-            "b0_group",
-            "b1_group",
-            "b2_group"
+            "b0_text",
+            "b1_text",
+            "b2_group",
+            "b3_group",
+            "b4_group",
+            "b5_button"
           ]
         },
-        "b3_button": {
-          "type": "button",
+        "b1_image": {
+          "type": "image",
           "settings": {
-            "label": "Hacer el test de piel — 40 segundos",
-            "link": "shopify://pages/test-de-piel",
-            "style_class": "button-secondary"
+            "image": "shopify://shop_images/nativa-manos.jpg",
+            "image_ratio": "portrait",
+            "width": "45%",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "border": "none",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "b0_group",
+        "b1_image"
+      ]
+    },
+    "calma": {
+      "type": "section",
+      "settings": {
+        "content_direction": "column",
+        "gap": 14,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
+        "section_width": "full-width",
+        "section_height": "medium",
+        "padding-block-start": 120,
+        "padding-block-end": 120,
+        "background_media": "image",
+        "background_image": "shopify://shop_images/nativa-calma.jpg",
+        "background_image_position": "cover",
+        "toggle_overlay": true,
+        "overlay_style": "solid",
+        "overlay_color": "#2C1A0EB3"
+      },
+      "blocks": {
+        "b0_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Ciencia con alma</p>",
+            "type_preset": "h6",
+            "alignment": "center",
+            "max_width": "none",
+            "width": "100%",
+            "text_color": "#F5EFE6"
+          },
+          "blocks": {}
+        },
+        "b1_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Veinte segundos de silencio</p>",
+            "type_preset": "h2",
+            "alignment": "center",
+            "max_width": "normal",
+            "width": "100%",
+            "text_color": "#F5EFE6"
+          },
+          "blocks": {}
+        },
+        "b2_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Después de AURA, antes del protector solar. Ese silencio no es relleno: es el momento en que el ritual deja de ser una tarea.</p>",
+            "type_preset": "paragraph",
+            "alignment": "center",
+            "max_width": "narrow",
+            "width": "100%",
+            "text_color": "#F5EFE6"
           },
           "blocks": {}
         }
@@ -926,22 +1380,23 @@
       "block_order": [
         "b0_text",
         "b1_text",
-        "b2_group",
-        "b3_button"
+        "b2_text"
       ]
     },
     "resenas": {
       "type": "section",
       "settings": {
         "content_direction": "column",
-        "gap": 24,
+        "gap": 28,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
         "section_width": "page-width",
-        "padding-block-start": 56,
-        "padding-block-end": 56
+        "section_height": "",
+        "padding-block-start": 72,
+        "padding-block-end": 72
       },
       "blocks": {
         "b0_text": {
@@ -967,7 +1422,26 @@
           },
           "blocks": {}
         },
-        "b2_text": {
+        "b2_image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/nativa-circulo.jpg",
+            "image_ratio": "landscape",
+            "width": "100%",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "border": "none",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "b3_text": {
           "type": "text",
           "settings": {
             "text": "<p>Antes de elegir fórmula, un grupo de mujeres evaluó las propuestas de varios laboratorios: textura, absorción, aroma y cómo se sentía la piel.</p>",
@@ -978,7 +1452,7 @@
           },
           "blocks": {}
         },
-        "b3_group": {
+        "b4_group": {
           "type": "group",
           "settings": {
             "content_direction": "row",
@@ -987,8 +1461,13 @@
             "vertical_alignment": "flex-start",
             "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "flex-start",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
             "padding-block-start": 0,
-            "padding-block-end": 0
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {
             "b0_group": {
@@ -1000,8 +1479,13 @@
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "center",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 20,
                 "padding-block-end": 20,
+                "padding-inline-start": 16,
+                "padding-inline-end": 16,
                 "width": "33%"
               },
               "blocks": {
@@ -1030,8 +1514,13 @@
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "center",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 20,
                 "padding-block-end": 20,
+                "padding-inline-start": 16,
+                "padding-inline-end": 16,
                 "width": "33%"
               },
               "blocks": {
@@ -1060,8 +1549,13 @@
                 "vertical_alignment": "flex-start",
                 "horizontal_alignment_flex_direction_column": "center",
                 "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "padding-block-start": 20,
                 "padding-block-end": 20,
+                "padding-inline-start": 16,
+                "padding-inline-end": 16,
                 "width": "33%"
               },
               "blocks": {
@@ -1088,7 +1582,7 @@
             "b2_group"
           ]
         },
-        "b4_text": {
+        "b5_text": {
           "type": "text",
           "settings": {
             "text": "<p>Estos espacios están vacíos a propósito: no publicamos reseñas que no existan. Se llenan con las primeras compradoras reales.</p>",
@@ -1103,75 +1597,122 @@
       "block_order": [
         "b0_text",
         "b1_text",
-        "b2_text",
-        "b3_group",
-        "b4_text"
+        "b2_image",
+        "b3_text",
+        "b4_group",
+        "b5_text"
       ]
     },
     "garantia": {
       "type": "section",
       "settings": {
-        "content_direction": "column",
-        "gap": 18,
+        "content_direction": "row",
+        "gap": 44,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
         "section_width": "page-width",
+        "section_height": "",
         "padding-block-start": 64,
         "padding-block-end": 64,
         "background_color": "#EDE3D5"
       },
       "blocks": {
-        "b0_text": {
-          "type": "text",
+        "b0_group": {
+          "type": "group",
           "settings": {
-            "text": "<p>30 días</p>",
-            "type_preset": "h6",
-            "alignment": "center",
-            "max_width": "none",
-            "width": "100%",
-            "text_color": "#9F4A2C"
+            "content_direction": "column",
+            "gap": 16,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "width": "56%"
           },
-          "blocks": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Si tu piel no se siente mejor, te devolvemos el dinero</p>",
-            "type_preset": "h2",
-            "alignment": "center",
-            "max_width": "narrow",
-            "width": "100%"
+          "blocks": {
+            "b0_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>30 días</p>",
+                "type_preset": "h6",
+                "alignment": "left",
+                "max_width": "none",
+                "width": "100%",
+                "text_color": "#9F4A2C"
+              },
+              "blocks": {}
+            },
+            "b1_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Si tu piel no se siente mejor, te devolvemos el dinero</p>",
+                "type_preset": "h2",
+                "alignment": "left",
+                "max_width": "normal",
+                "width": "100%"
+              },
+              "blocks": {}
+            },
+            "b2_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Treinta días desde que recibes el pedido. Sin devolver el frasco a medias, sin preguntas incómodas. El riesgo lo asumimos nosotros, no tú.</p>",
+                "type_preset": "paragraph",
+                "alignment": "left",
+                "max_width": "normal",
+                "width": "100%"
+              },
+              "blocks": {}
+            },
+            "b3_button": {
+              "type": "button",
+              "settings": {
+                "label": "Empezar sin riesgo",
+                "link": "shopify://products/el-ritual",
+                "style_class": "button"
+              },
+              "blocks": {}
+            }
           },
-          "blocks": {}
+          "block_order": [
+            "b0_text",
+            "b1_text",
+            "b2_text",
+            "b3_button"
+          ]
         },
-        "b2_text": {
-          "type": "text",
+        "b1_image": {
+          "type": "image",
           "settings": {
-            "text": "<p>Treinta días desde que recibes el pedido. Sin devolver el frasco a medias, sin preguntas incómodas. El riesgo lo asumimos nosotros, no tú.</p>",
-            "type_preset": "paragraph",
-            "alignment": "center",
-            "max_width": "narrow",
-            "width": "100%"
-          },
-          "blocks": {}
-        },
-        "b3_button": {
-          "type": "button",
-          "settings": {
-            "label": "Empezar sin riesgo",
-            "link": "shopify://products/el-ritual",
-            "style_class": "button"
+            "image": "shopify://shop_images/nativa-ritual.jpg",
+            "image_ratio": "portrait",
+            "width": "40%",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "border": "none",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {}
         }
       },
       "block_order": [
-        "b0_text",
-        "b1_text",
-        "b2_text",
-        "b3_button"
+        "b0_group",
+        "b1_image"
       ]
     },
     "faq": {
@@ -1183,9 +1724,11 @@
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
         "section_width": "page-width",
-        "padding-block-start": 56,
-        "padding-block-end": 56
+        "section_height": "",
+        "padding-block-start": 64,
+        "padding-block-end": 64
       },
       "blocks": {
         "b0_text": {
@@ -1325,14 +1868,37 @@
             "b5_accordion_row": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "¿Por qué solo 350 unidades?",
+                "heading": "¿Por qué solo 1.000 unidades?",
                 "open_by_default": false
               },
               "blocks": {
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>No producimos de más para poder cuidar la fórmula. Cuando se agote, el siguiente lote toma entre seis y ocho semanas.</p>",
+                    "text": "<p>El primer lote son 500 rituales en Australia y 500 en Colombia. No producimos de más para poder cuidar la fórmula. Cuando se agote, el siguiente lote toma entre seis y ocho semanas.</p>",
+                    "type_preset": "paragraph",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "100%"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "b0_text"
+              ]
+            },
+            "b6_accordion_row": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿Las fotos son del producto real?",
+                "open_by_default": false
+              },
+              "blocks": {
+                "b0_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Las imágenes que ves son renders de producción hechos con el arte final del envase. La fotografía del frasco físico se publica en cuanto lleguen las muestras de preproducción, y esta respuesta desaparece de aquí ese mismo día.</p>",
                     "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
@@ -1352,7 +1918,8 @@
             "b2_accordion_row",
             "b3_accordion_row",
             "b4_accordion_row",
-            "b5_accordion_row"
+            "b5_accordion_row",
+            "b6_accordion_row"
           ]
         }
       },
@@ -1364,75 +1931,135 @@
     "cierre": {
       "type": "section",
       "settings": {
-        "content_direction": "column",
-        "gap": 18,
+        "content_direction": "row",
+        "gap": 44,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
         "section_width": "page-width",
-        "padding-block-start": 72,
-        "padding-block-end": 72
+        "section_height": "",
+        "padding-block-start": 0,
+        "padding-block-end": 0
       },
       "blocks": {
-        "b0_text": {
-          "type": "text",
+        "b0_group": {
+          "type": "group",
           "settings": {
-            "text": "<p>Los dos pasos · ROCÍO 120 ml + AURA 50 ml</p>",
-            "type_preset": "h6",
-            "alignment": "center",
-            "max_width": "none",
-            "width": "100%",
-            "text_color": "#9F4A2C"
+            "content_direction": "column",
+            "gap": 18,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "padding-block-start": 48,
+            "padding-block-end": 48,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "width": "52%"
           },
-          "blocks": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Empieza tu ritual</p>",
-            "type_preset": "h2",
-            "alignment": "center",
-            "max_width": "normal",
-            "width": "100%"
+          "blocks": {
+            "b0_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Los dos pasos · ROCÍO 120 ml + AURA 50 ml</p>",
+                "type_preset": "h6",
+                "alignment": "left",
+                "max_width": "none",
+                "width": "100%",
+                "text_color": "#9F4A2C"
+              },
+              "blocks": {}
+            },
+            "b1_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Empieza tu ritual</p>",
+                "type_preset": "h2",
+                "alignment": "left",
+                "max_width": "normal",
+                "width": "100%"
+              },
+              "blocks": {}
+            },
+            "b2_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Un lote de 1.000 unidades, dos bodegas propias y treinta días para cambiar de opinión.</p>",
+                "type_preset": "paragraph",
+                "alignment": "left",
+                "max_width": "normal",
+                "width": "100%"
+              },
+              "blocks": {}
+            },
+            "b3_button": {
+              "type": "button",
+              "settings": {
+                "label": "Quiero mi Ritual",
+                "link": "shopify://products/el-ritual",
+                "style_class": "button"
+              },
+              "blocks": {}
+            },
+            "b4_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Envío gratis · 30 días de garantía · Pago seguro</p>",
+                "type_preset": "h6",
+                "alignment": "left",
+                "max_width": "none",
+                "width": "100%"
+              },
+              "blocks": {}
+            }
           },
-          "blocks": {}
+          "block_order": [
+            "b0_text",
+            "b1_text",
+            "b2_text",
+            "b3_button",
+            "b4_text"
+          ]
         },
-        "b2_button": {
-          "type": "button",
+        "b1_image": {
+          "type": "image",
           "settings": {
-            "label": "Quiero mi Ritual",
-            "link": "shopify://products/el-ritual",
-            "style_class": "button"
-          },
-          "blocks": {}
-        },
-        "b3_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Envío gratis · 30 días de garantía · Pago seguro</p>",
-            "type_preset": "h6",
-            "alignment": "center",
-            "max_width": "none",
-            "width": "100%"
+            "image": "shopify://shop_images/nativa-ventana.jpg",
+            "image_ratio": "portrait",
+            "width": "48%",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "border": "none",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {}
         }
       },
       "block_order": [
-        "b0_text",
-        "b1_text",
-        "b2_button",
-        "b3_text"
+        "b0_group",
+        "b1_image"
       ]
     }
   },
   "order": [
     "hero",
     "lote",
+    "productos",
     "beneficios",
     "escalera",
     "ritual",
+    "calma",
     "resenas",
     "garantia",
     "faq",
