@@ -1,0 +1,44 @@
+{%- comment -%}
+  NATIVA · Tira horizontal
+  Contenedor con scroll-snap horizontal. 0 KB de JavaScript, inercia del sistema.
+  Dentro van tarjetas de ingrediente o cualquier bloque.
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+-%}
+<div
+  class="nativa-tira{% if s.sangrar %} nativa-tira--sangre{% endif %}"
+  style="--nativa-tira-ancho: {{ s.ancho }}rem; --nativa-tira-gap: {{ s.separacion }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="nativa-tira__pista" tabindex="0" role="region" aria-label="{{ s.aria | default: 'Lista deslizable' | escape }}">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .nativa-tira { width: 100%; }
+  .nativa-tira__pista {
+    display: flex; gap: var(--nativa-tira-gap, 16px); overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-block-end: 0.5rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  }
+  .nativa-tira__pista::-webkit-scrollbar { display: none; }
+  .nativa-tira__pista > * { flex: 0 0 min(76vw, var(--nativa-tira-ancho, 19rem)); scroll-snap-align: start; }
+  .nativa-tira--sangre .nativa-tira__pista { padding-inline: var(--page-margin, 1rem); margin-inline: calc(-1 * var(--page-margin, 1rem)); scroll-padding-inline: var(--page-margin, 1rem); }
+  .nativa-tira__pista:focus-visible { outline: 2px solid var(--color-primary-button-background); outline-offset: 4px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Tira horizontal",
+  "tag": null,
+  "blocks": [ { "type": "@theme" }, { "type": "@app" } ],
+  "settings": [
+    { "type": "range", "id": "ancho", "label": "Ancho de cada tarjeta", "min": 12, "max": 32, "step": 1, "unit": "rem", "default": 19 },
+    { "type": "range", "id": "separacion", "label": "Separación", "min": 4, "max": 48, "step": 4, "unit": "px", "default": 16 },
+    { "type": "checkbox", "id": "sangrar", "label": "Sangrar hasta el borde de la pantalla", "default": true },
+    { "type": "text", "id": "aria", "label": "Nombre para lectores de pantalla", "default": "Activos de las fórmulas" }
+  ],
+  "presets": [ { "name": "Tira horizontal", "category": "Custom" } ]
+}
+{% endschema %}

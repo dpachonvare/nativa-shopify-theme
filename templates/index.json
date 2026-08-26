@@ -9,11 +9,11 @@
  */
 {
   "sections": {
-    "hero": {
+    "movimiento": {
       "type": "section",
       "settings": {
-        "content_direction": "row",
-        "gap": 44,
+        "content_direction": "column",
+        "gap": 0,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "center",
@@ -22,56 +22,68 @@
         "section_width": "page-width",
         "section_height": "",
         "padding-block-start": 0,
-        "padding-block-end": 0,
-        "background_color": "#F5EFE6"
+        "padding-block-end": 0
       },
       "blocks": {
-        "b0_image": {
-          "type": "image",
+        "b0_nativa_movimiento": {
+          "type": "nativa-movimiento",
           "settings": {
+            "encendido": true,
+            "intensidad": "normal",
+            "escalonado": true,
+            "barra_activa": true,
+            "barra_producto": "el-ritual",
+            "barra_subtitulo": "ROCÍO 120 ml + AURA 50 ml",
+            "barra_texto": "Ver",
+            "prerender": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "b0_nativa_movimiento"
+      ]
+    },
+    "hero": {
+      "type": "media-with-content",
+      "settings": {
+        "media_position": "left",
+        "media_width": "medium",
+        "media_height": "80svh",
+        "section_width": "full-width",
+        "extend_media": true,
+        "background_color": "#F5EFE6",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      },
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true,
+          "settings": {
+            "media_type": "image",
             "image": "shopify://shop_images/nativa-hero.jpg",
-            "image_ratio": "portrait",
-            "width": "46%",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "border": "none",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "image_position": "cover"
           },
           "blocks": {}
         },
-        "b1_group": {
-          "type": "group",
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
           "settings": {
-            "content_direction": "column",
-            "gap": 18,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "vertical_on_mobile": true,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "padding-block-start": 40,
-            "padding-block-end": 40,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "width": "54%"
+            "gap": 16
           },
           "blocks": {
             "b0_text": {
               "type": "text",
               "settings": {
-                "text": "<p>El Ritual NATIVA · 2 pasos</p>",
+                "text": "<p>ROCÍO + AURA · Dos pasos · Cinco minutos al día</p>",
                 "type_preset": "h6",
                 "alignment": "left",
                 "max_width": "none",
-                "width": "100%",
+                "width": "fit-content",
                 "text_color": "#9F4A2C"
               },
               "blocks": {}
@@ -79,54 +91,147 @@
             "b1_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Luminosidad que se construye</p>",
+                "text": "<p>Hidratada en 30 segundos. Más pareja en 8 semanas.</p>",
                 "type_preset": "h1",
                 "alignment": "left",
                 "max_width": "normal",
-                "width": "100%"
+                "width": "fit-content"
               },
               "blocks": {}
             },
             "b2_text": {
               "type": "text",
               "settings": {
-                "text": "<p>ROCÍO hidrata y prepara. AURA acompaña un tono más parejo y la defensa diaria frente al sol y la contaminación. Cinco minutos al día — el resto lo hace la constancia.</p>",
+                "text": "<p>ROCÍO hidrata y calma la piel al instante. AURA trabaja el tono cada día y la defiende del aire seco, el aire acondicionado y la contaminación. Resultado: piel que se ve descansada, uniforme y con luz.</p>",
                 "type_preset": "paragraph",
                 "alignment": "left",
                 "max_width": "normal",
-                "width": "100%"
+                "width": "fit-content"
               },
               "blocks": {}
             },
-            "b3_text": {
-              "type": "text",
+            "b3_group": {
+              "type": "group",
               "settings": {
-                "text": "<p><strong>El Ritual completo · ROCÍO 120 ml + AURA 50 ml</strong></p>",
-                "type_preset": "paragraph",
-                "alignment": "left",
-                "max_width": "normal",
-                "width": "100%",
-                "text_color": "#2C1A0E"
+                "content_direction": "row",
+                "gap": 10,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
-              "blocks": {}
-            },
-            "b4_button": {
-              "type": "button",
-              "settings": {
-                "label": "Quiero mi Ritual",
-                "link": "shopify://products/el-ritual",
-                "style_class": "button"
+              "blocks": {
+                "b0_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Absorbe en 30 segundos</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content",
+                    "text_color": "#9F4A2C"
+                  },
+                  "blocks": {}
+                },
+                "b1_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Sin residuo</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content",
+                    "text_color": "#9F4A2C"
+                  },
+                  "blocks": {}
+                },
+                "b2_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Apta para piel sensible</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content",
+                    "text_color": "#9F4A2C"
+                  },
+                  "blocks": {}
+                },
+                "b3_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Pensada para fototipos III a V</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content",
+                    "text_color": "#9F4A2C"
+                  },
+                  "blocks": {}
+                }
               },
-              "blocks": {}
+              "block_order": [
+                "b0_text",
+                "b1_text",
+                "b2_text",
+                "b3_text"
+              ]
             },
-            "b5_text": {
-              "type": "text",
+            "b4_group": {
+              "type": "group",
               "settings": {
-                "text": "<p>Envío gratis · 30 días de garantía · Pago seguro</p>",
-                "type_preset": "h6",
-                "alignment": "left",
-                "max_width": "none",
-                "width": "100%"
+                "content_direction": "row",
+                "gap": 16,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "b0_button": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Quiero mi Ritual",
+                    "link": "shopify://products/el-ritual",
+                    "style_class": "button"
+                  },
+                  "blocks": {}
+                },
+                "b1_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><a href=\"/pages/test-de-piel\">¿Es para ti? Test de piel, 40 segundos</a></p>",
+                    "type_preset": "paragraph",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "b0_button",
+                "b1_text"
+              ]
+            },
+            "b5_custom_liquid": {
+              "type": "custom-liquid",
+              "settings": {
+                "custom_liquid": "{%- assign k = all_products['el-ritual'] -%}{%- if k != blank -%}<p class=\"h6\">{{ k.price | money }} · {{ k.price | divided_by: 52 | money }} al día · Envío gratis · 30 días de garantía</p>{%- endif -%}"
               },
               "blocks": {}
             }
@@ -135,899 +240,80 @@
             "b0_text",
             "b1_text",
             "b2_text",
-            "b3_text",
-            "b4_button",
-            "b5_text"
+            "b3_group",
+            "b4_group",
+            "b5_custom_liquid"
           ]
         }
-      },
-      "block_order": [
-        "b0_image",
-        "b1_group"
-      ]
+      }
     },
-    "lote": {
-      "type": "section",
+    "marquesina": {
+      "type": "marquee",
       "settings": {
-        "content_direction": "column",
-        "gap": 8,
-        "horizontal_alignment": "center",
-        "vertical_alignment": "center",
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "vertical_on_mobile": true,
-        "section_width": "page-width",
-        "section_height": "",
+        "movement_direction": "normal",
+        "background_color": "#2C1A0E",
         "padding-block-start": 14,
         "padding-block-end": 14,
-        "background_color": "#EDE3D5"
+        "gap_between_elements": 56
       },
       "blocks": {
         "b0_text": {
           "type": "text",
           "settings": {
-            "text": "<p>Primer lote limitado a 1.000 rituales</p>",
-            "type_preset": "h6",
-            "alignment": "center",
+            "text": "<p>Absorbe en 30 segundos</p>",
+            "type_preset": "h5",
+            "alignment": "left",
             "max_width": "none",
-            "width": "100%",
-            "text_color": "#9F4A2C"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "b0_text"
-      ]
-    },
-    "productos": {
-      "type": "section",
-      "settings": {
-        "content_direction": "column",
-        "gap": 36,
-        "horizontal_alignment": "center",
-        "vertical_alignment": "center",
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "vertical_on_mobile": true,
-        "section_width": "page-width",
-        "section_height": "",
-        "padding-block-start": 72,
-        "padding-block-end": 64
-      },
-      "blocks": {
-        "b0_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Los dos pasos</p>",
-            "type_preset": "h6",
-            "alignment": "center",
-            "max_width": "none",
-            "width": "100%",
-            "text_color": "#9F4A2C"
+            "width": "fit-content",
+            "text_color": "#F5EFE6"
           },
           "blocks": {}
         },
         "b1_text": {
           "type": "text",
           "settings": {
-            "text": "<p>Uno prepara. El otro protege.</p>",
-            "type_preset": "h2",
-            "alignment": "center",
-            "max_width": "normal",
-            "width": "100%"
+            "text": "<p>Sin fragancia intensa</p>",
+            "type_preset": "h5",
+            "alignment": "left",
+            "max_width": "none",
+            "width": "fit-content",
+            "text_color": "#F5EFE6"
           },
           "blocks": {}
         },
-        "b2_group": {
-          "type": "group",
-          "settings": {
-            "content_direction": "row",
-            "gap": 40,
-            "horizontal_alignment": "center",
-            "vertical_alignment": "flex-start",
-            "horizontal_alignment_flex_direction_column": "center",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "vertical_on_mobile": true,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "b0_group": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 12,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "flex-start",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "vertical_on_mobile": true,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0,
-                "width": "50%"
-              },
-              "blocks": {
-                "b0_image": {
-                  "type": "image",
-                  "settings": {
-                    "image": "shopify://shop_images/nativa-frasco-rocio.jpg",
-                    "image_ratio": "portrait",
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "border": "none",
-                    "border_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "b1_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>ROCÍO</p>",
-                    "type_preset": "h3",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b2_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Tónico lácteo hidratante · 120 ml</p>",
-                    "type_preset": "h6",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%",
-                    "text_color": "#9F4A2C"
-                  },
-                  "blocks": {}
-                },
-                "b3_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Agua de arroz fermentada como base. Textura lechosa que absorbe en 30 segundos y deja la piel lista, sin sensación pegajosa.</p>",
-                    "type_preset": "paragraph",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b4_button": {
-                  "type": "button",
-                  "settings": {
-                    "label": "Ver ROCÍO",
-                    "link": "shopify://products/rocio",
-                    "style_class": "button-secondary"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "b0_image",
-                "b1_text",
-                "b2_text",
-                "b3_text",
-                "b4_button"
-              ]
-            },
-            "b1_group": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 12,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "flex-start",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "vertical_on_mobile": true,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0,
-                "width": "50%"
-              },
-              "blocks": {
-                "b0_image": {
-                  "type": "image",
-                  "settings": {
-                    "image": "shopify://shop_images/nativa-frasco-aura.jpg",
-                    "image_ratio": "portrait",
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "border": "none",
-                    "border_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "b1_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>AURA</p>",
-                    "type_preset": "h3",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b2_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Sérum de luminosidad y defensa diaria · 50 ml</p>",
-                    "type_preset": "h6",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%",
-                    "text_color": "#9F4A2C"
-                  },
-                  "blocks": {}
-                },
-                "b3_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Ácido tranexámico, alfa arbutina, niacinamida y ectoína, en envase airless que protege los activos de la luz.</p>",
-                    "type_preset": "paragraph",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b4_button": {
-                  "type": "button",
-                  "settings": {
-                    "label": "Ver AURA",
-                    "link": "shopify://products/aura",
-                    "style_class": "button-secondary"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "b0_image",
-                "b1_text",
-                "b2_text",
-                "b3_text",
-                "b4_button"
-              ]
-            }
-          },
-          "block_order": [
-            "b0_group",
-            "b1_group"
-          ]
-        }
-      },
-      "block_order": [
-        "b0_text",
-        "b1_text",
-        "b2_group"
-      ]
-    },
-    "beneficios": {
-      "type": "section",
-      "settings": {
-        "content_direction": "row",
-        "gap": 44,
-        "horizontal_alignment": "center",
-        "vertical_alignment": "center",
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "vertical_on_mobile": true,
-        "section_width": "page-width",
-        "section_height": "",
-        "padding-block-start": 72,
-        "padding-block-end": 72,
-        "background_color": "#EDE3D5"
-      },
-      "blocks": {
-        "b0_image": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/nativa-textura.jpg",
-            "image_ratio": "portrait",
-            "width": "40%",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "border": "none",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "b1_group": {
-          "type": "group",
-          "settings": {
-            "content_direction": "column",
-            "gap": 28,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "vertical_on_mobile": true,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "width": "60%"
-          },
-          "blocks": {
-            "b0_text": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Tres cosas que vas a notar</p>",
-                "type_preset": "h2",
-                "alignment": "left",
-                "max_width": "normal",
-                "width": "100%"
-              },
-              "blocks": {}
-            },
-            "b1_group": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 6,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "flex-start",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "vertical_on_mobile": true,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "b0_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Un tono más parejo</p>",
-                    "type_preset": "h4",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b1_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>La piel se ve más uniforme y las manchas se notan menos con el uso diario.</p>",
-                    "type_preset": "paragraph",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b2_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Ácido tranexámico, alfa arbutina y niacinamida</p>",
-                    "type_preset": "h6",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%",
-                    "text_color": "#9F4A2C"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "b0_text",
-                "b1_text",
-                "b2_text"
-              ]
-            },
-            "b2_group": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 6,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "flex-start",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "vertical_on_mobile": true,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "b0_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Hidratación que dura</p>",
-                    "type_preset": "h4",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b1_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Nada de piel tirante a media tarde. Textura lechosa que absorbe en 30 segundos.</p>",
-                    "type_preset": "paragraph",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b2_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Agua de arroz, ceramidas, centella y beta-glucano</p>",
-                    "type_preset": "h6",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%",
-                    "text_color": "#9F4A2C"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "b0_text",
-                "b1_text",
-                "b2_text"
-              ]
-            },
-            "b3_group": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 6,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "flex-start",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "vertical_on_mobile": true,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "b0_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Defensa todos los días</p>",
-                    "type_preset": "h4",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b1_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Sol fuerte, contaminación, aire acondicionado. La piel aguanta mejor el día.</p>",
-                    "type_preset": "paragraph",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b2_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Ectoína en AURA, el paso de defensa</p>",
-                    "type_preset": "h6",
-                    "alignment": "left",
-                    "max_width": "none",
-                    "width": "100%",
-                    "text_color": "#9F4A2C"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "b0_text",
-                "b1_text",
-                "b2_text"
-              ]
-            }
-          },
-          "block_order": [
-            "b0_text",
-            "b1_group",
-            "b2_group",
-            "b3_group"
-          ]
-        }
-      },
-      "block_order": [
-        "b0_image",
-        "b1_group"
-      ]
-    },
-    "escalera": {
-      "type": "section",
-      "settings": {
-        "content_direction": "column",
-        "gap": 28,
-        "horizontal_alignment": "center",
-        "vertical_alignment": "center",
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "vertical_on_mobile": true,
-        "section_width": "page-width",
-        "section_height": "",
-        "padding-block-start": 72,
-        "padding-block-end": 72
-      },
-      "blocks": {
-        "b0_text": {
+        "b2_text": {
           "type": "text",
           "settings": {
-            "text": "<p>Elige tu ritual</p>",
-            "type_preset": "h2",
-            "alignment": "center",
-            "max_width": "normal",
-            "width": "100%"
+            "text": "<p>pH como el de tu piel</p>",
+            "type_preset": "h5",
+            "alignment": "left",
+            "max_width": "none",
+            "width": "fit-content",
+            "text_color": "#F5EFE6"
           },
           "blocks": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Cada frasco dura entre 7 y 8 semanas con uso diario. Por eso el ritual de 3 meses sale mejor: es el tiempo que la piel necesita para mostrar cambios de tono.</p>",
-            "type_preset": "paragraph",
-            "alignment": "center",
-            "max_width": "narrow",
-            "width": "100%"
-          },
-          "blocks": {}
-        },
-        "b2_group": {
-          "type": "group",
-          "settings": {
-            "content_direction": "row",
-            "gap": 24,
-            "horizontal_alignment": "center",
-            "vertical_alignment": "flex-start",
-            "horizontal_alignment_flex_direction_column": "center",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "vertical_on_mobile": true,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "b0_group": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 10,
-                "horizontal_alignment": "center",
-                "vertical_alignment": "flex-start",
-                "horizontal_alignment_flex_direction_column": "center",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "vertical_on_mobile": true,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "padding-block-start": 28,
-                "padding-block-end": 28,
-                "padding-inline-start": 20,
-                "padding-inline-end": 20,
-                "width": "33%"
-              },
-              "blocks": {
-                "b0_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>1 mes</p>",
-                    "type_preset": "h3",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b1_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Probar el ritual</p>",
-                    "type_preset": "h6",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b2_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>ROCÍO 120 ml + AURA 50 ml</p>",
-                    "type_preset": "paragraph",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b3_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Envío gratis</p>",
-                    "type_preset": "h6",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b4_button": {
-                  "type": "button",
-                  "settings": {
-                    "label": "Añadir",
-                    "link": "shopify://products/el-ritual",
-                    "style_class": "button-secondary"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "b0_text",
-                "b1_text",
-                "b2_text",
-                "b3_text",
-                "b4_button"
-              ]
-            },
-            "b1_group": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 10,
-                "horizontal_alignment": "center",
-                "vertical_alignment": "flex-start",
-                "horizontal_alignment_flex_direction_column": "center",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "vertical_on_mobile": true,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "padding-block-start": 28,
-                "padding-block-end": 28,
-                "padding-inline-start": 20,
-                "padding-inline-end": 20,
-                "width": "33%",
-                "background_color": "#EDE3D5"
-              },
-              "blocks": {
-                "b0_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Más elegido</p>",
-                    "type_preset": "h6",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%",
-                    "text_color": "#9F4A2C"
-                  },
-                  "blocks": {}
-                },
-                "b1_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>3 meses</p>",
-                    "type_preset": "h3",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b2_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>El ritual completo</p>",
-                    "type_preset": "h6",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b3_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>3 × ROCÍO + 3 × AURA</p>",
-                    "type_preset": "paragraph",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b4_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Envío gratis + garantía de 30 días</p>",
-                    "type_preset": "h6",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b5_button": {
-                  "type": "button",
-                  "settings": {
-                    "label": "Quiero este",
-                    "link": "shopify://products/el-ritual",
-                    "style_class": "button"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "b0_text",
-                "b1_text",
-                "b2_text",
-                "b3_text",
-                "b4_text",
-                "b5_button"
-              ]
-            },
-            "b2_group": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 10,
-                "horizontal_alignment": "center",
-                "vertical_alignment": "flex-start",
-                "horizontal_alignment_flex_direction_column": "center",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "vertical_on_mobile": true,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "padding-block-start": 28,
-                "padding-block-end": 28,
-                "padding-inline-start": 20,
-                "padding-inline-end": 20,
-                "width": "33%"
-              },
-              "blocks": {
-                "b0_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Equilibrado</p>",
-                    "type_preset": "h6",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%",
-                    "text_color": "#9F4A2C"
-                  },
-                  "blocks": {}
-                },
-                "b1_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>2 meses</p>",
-                    "type_preset": "h3",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b2_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Entrar en rutina</p>",
-                    "type_preset": "h6",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b3_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>2 × ROCÍO + 2 × AURA</p>",
-                    "type_preset": "paragraph",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b4_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Envío gratis</p>",
-                    "type_preset": "h6",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "b5_button": {
-                  "type": "button",
-                  "settings": {
-                    "label": "Añadir",
-                    "link": "shopify://products/el-ritual",
-                    "style_class": "button-secondary"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "b0_text",
-                "b1_text",
-                "b2_text",
-                "b3_text",
-                "b4_text",
-                "b5_button"
-              ]
-            }
-          },
-          "block_order": [
-            "b0_group",
-            "b1_group",
-            "b2_group"
-          ]
         },
         "b3_text": {
           "type": "text",
           "settings": {
-            "text": "<p>¿Prefieres empezar con un solo producto? <a href=\"/collections/all\">Ver ROCÍO y AURA por separado</a></p>",
-            "type_preset": "paragraph",
-            "alignment": "center",
-            "max_width": "normal",
-            "width": "100%"
+            "text": "<p>Un frasco dura 8 semanas</p>",
+            "type_preset": "h5",
+            "alignment": "left",
+            "max_width": "none",
+            "width": "fit-content",
+            "text_color": "#F5EFE6"
+          },
+          "blocks": {}
+        },
+        "b4_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>De día, termina con SPF</p>",
+            "type_preset": "h5",
+            "alignment": "left",
+            "max_width": "none",
+            "width": "fit-content",
+            "text_color": "#F5EFE6"
           },
           "blocks": {}
         }
@@ -1035,15 +321,16 @@
       "block_order": [
         "b0_text",
         "b1_text",
-        "b2_group",
-        "b3_text"
+        "b2_text",
+        "b3_text",
+        "b4_text"
       ]
     },
-    "ritual": {
+    "promesa": {
       "type": "section",
       "settings": {
         "content_direction": "row",
-        "gap": 44,
+        "gap": 20,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
         "horizontal_alignment_flex_direction_column": "center",
@@ -1051,19 +338,20 @@
         "vertical_on_mobile": true,
         "section_width": "page-width",
         "section_height": "",
-        "padding-block-start": 72,
-        "padding-block-end": 72
+        "padding-block-start": 18,
+        "padding-block-end": 18,
+        "background_color": "#EDE3D5"
       },
       "blocks": {
         "b0_group": {
           "type": "group",
           "settings": {
             "content_direction": "column",
-            "gap": 24,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
             "vertical_on_mobile": true,
             "width_mobile": "fill",
             "custom_width_mobile": 100,
@@ -1071,17 +359,221 @@
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0,
-            "width": "55%"
+            "width": "custom",
+            "custom_width": 25
+          },
+          "blocks": {
+            "b0_icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "stopwatch",
+                "width": 22,
+                "icon_color": "#9F4A2C"
+              },
+              "blocks": {}
+            },
+            "b1_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Absorbe en 30 segundos</p>",
+                "type_preset": "h6",
+                "alignment": "center",
+                "max_width": "none",
+                "width": "fit-content"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "b0_icon",
+            "b1_text"
+          ]
+        },
+        "b1_group": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 8,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "width": "custom",
+            "custom_width": 25
+          },
+          "blocks": {
+            "b0_icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "leaf",
+                "width": 22,
+                "icon_color": "#9F4A2C"
+              },
+              "blocks": {}
+            },
+            "b1_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Sin fragancia intensa</p>",
+                "type_preset": "h6",
+                "alignment": "center",
+                "max_width": "none",
+                "width": "fit-content"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "b0_icon",
+            "b1_text"
+          ]
+        },
+        "b2_group": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 8,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "width": "custom",
+            "custom_width": 25
+          },
+          "blocks": {
+            "b0_icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "truck",
+                "width": 22,
+                "icon_color": "#9F4A2C"
+              },
+              "blocks": {}
+            },
+            "b1_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Envío gratis con El Ritual</p>",
+                "type_preset": "h6",
+                "alignment": "center",
+                "max_width": "none",
+                "width": "fit-content"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "b0_icon",
+            "b1_text"
+          ]
+        },
+        "b3_group": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 8,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "width": "custom",
+            "custom_width": 25
+          },
+          "blocks": {
+            "b0_icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "return",
+                "width": 22,
+                "icon_color": "#9F4A2C"
+              },
+              "blocks": {}
+            },
+            "b1_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>30 días de garantía</p>",
+                "type_preset": "h6",
+                "alignment": "center",
+                "max_width": "none",
+                "width": "fit-content"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "b0_icon",
+            "b1_text"
+          ]
+        }
+      },
+      "block_order": [
+        "b0_group",
+        "b1_group",
+        "b2_group",
+        "b3_group"
+      ]
+    },
+    "beneficios": {
+      "type": "media-with-content",
+      "settings": {
+        "media_position": "left",
+        "media_width": "medium",
+        "media_height": "60svh",
+        "section_width": "page-width",
+        "extend_media": false,
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      },
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/nativa-textura.jpg",
+            "image_position": "cover"
+          },
+          "blocks": {}
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 24
           },
           "blocks": {
             "b0_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Cinco minutos</p>",
+                "text": "<p>Qué vas a notar, y cuándo</p>",
                 "type_preset": "h6",
                 "alignment": "left",
                 "max_width": "none",
-                "width": "100%",
+                "width": "fit-content",
                 "text_color": "#9F4A2C"
               },
               "blocks": {}
@@ -1089,11 +581,11 @@
             "b1_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Tan simple que no se te olvida</p>",
+                "text": "<p>Desde el primer uso. Más cada semana.</p>",
                 "type_preset": "h2",
                 "alignment": "left",
                 "max_width": "normal",
-                "width": "100%"
+                "width": "fit-content"
               },
               "blocks": {}
             },
@@ -1118,34 +610,34 @@
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Paso 1</p>",
-                    "type_preset": "h6",
+                    "text": "<p>Día 1 · Piel cómoda todo el día</p>",
+                    "type_preset": "h4",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%",
-                    "text_color": "#9F4A2C"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>ROCÍO sobre piel limpia</p>",
-                    "type_preset": "h4",
+                    "text": "<p>Se acabó la tirantez de media tarde. ROCÍO absorbe en 30 segundos, no deja residuo y la piel se siente hidratada hasta la noche.</p>",
+                    "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Dos o tres presiones con la piel aún húmeda. Absorbe en 30 segundos.</p>",
-                    "type_preset": "paragraph",
+                    "text": "<p>Agua de salvado de arroz · pantenol · ceramidas</p>",
+                    "type_preset": "h6",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content",
+                    "text_color": "#9F4A2C"
                   },
                   "blocks": {}
                 }
@@ -1177,34 +669,34 @@
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Paso 2</p>",
-                    "type_preset": "h6",
+                    "text": "<p>Semana 4 · Textura más suave, brillo sano</p>",
+                    "type_preset": "h4",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%",
-                    "text_color": "#9F4A2C"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>AURA, una o dos presiones</p>",
-                    "type_preset": "h4",
+                    "text": "<p>La piel se ve más lisa y con luz propia, sin efecto graso. Es cuando la gente empieza a preguntarte qué te pusiste.</p>",
+                    "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Presiona sobre rostro y cuello, sin frotar. Espera veinte segundos.</p>",
-                    "type_preset": "paragraph",
+                    "text": "<p>Niacinamida · beta-glucano · centella asiática</p>",
+                    "type_preset": "h6",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content",
+                    "text_color": "#9F4A2C"
                   },
                   "blocks": {}
                 }
@@ -1236,34 +728,34 @@
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Paso 3</p>",
-                    "type_preset": "h6",
+                    "text": "<p>Semana 8 · Tono de aspecto más parejo</p>",
+                    "type_preset": "h4",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%",
-                    "text_color": "#9F4A2C"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 },
                 "b1_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>De día, protector solar</p>",
-                    "type_preset": "h4",
+                    "text": "<p>Las manchas se notan menos y el rostro se ve más uniforme. El tono va por ciclos de piel: el uso diario es lo que lo consigue.</p>",
+                    "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 },
                 "b2_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>AURA no es protector solar. El SPF cierra el ritual y protege lo ganado.</p>",
-                    "type_preset": "paragraph",
+                    "text": "<p>Ácido tranexámico · alfa arbutina · ectoína en AURA</p>",
+                    "type_preset": "h6",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content",
+                    "text_color": "#9F4A2C"
                   },
                   "blocks": {}
                 }
@@ -1274,12 +766,23 @@
                 "b2_text"
               ]
             },
-            "b5_button": {
+            "b5_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Con uso diario, mañana y noche. Cada piel va a su ritmo.</p>",
+                "type_preset": "h6",
+                "alignment": "left",
+                "max_width": "none",
+                "width": "fit-content"
+              },
+              "blocks": {}
+            },
+            "b6_button": {
               "type": "button",
               "settings": {
-                "label": "Hacer el test de piel — 40 segundos",
-                "link": "shopify://pages/test-de-piel",
-                "style_class": "button-secondary"
+                "label": "Quiero mi Ritual",
+                "link": "shopify://products/el-ritual",
+                "style_class": "button"
               },
               "blocks": {}
             }
@@ -1290,32 +793,473 @@
             "b2_group",
             "b3_group",
             "b4_group",
-            "b5_button"
+            "b5_text",
+            "b6_button"
           ]
-        },
-        "b1_image": {
-          "type": "image",
+        }
+      }
+    },
+    "productos": {
+      "type": "section",
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
+        "section_width": "page-width",
+        "section_height": "",
+        "padding-block-start": 72,
+        "padding-block-end": 64,
+        "background_color": "#EDE3D5"
+      },
+      "blocks": {
+        "b0_group": {
+          "type": "group",
           "settings": {
-            "image": "shopify://shop_images/nativa-manos-rocio.jpg",
-            "image_ratio": "portrait",
-            "width": "45%",
-            "custom_width": 100,
+            "content_direction": "column",
+            "gap": 8,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "vertical_on_mobile": true,
             "width_mobile": "fill",
             "custom_width_mobile": 100,
-            "height": "fit",
-            "border": "none",
-            "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "width": "fill",
+            "custom_width": 100
           },
-          "blocks": {}
+          "blocks": {
+            "b0_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Los dos pasos</p>",
+                "type_preset": "h6",
+                "alignment": "center",
+                "max_width": "none",
+                "width": "fit-content",
+                "text_color": "#9F4A2C"
+              },
+              "blocks": {}
+            },
+            "b1_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Uno hidrata. El otro ilumina.</p>",
+                "type_preset": "h2",
+                "alignment": "center",
+                "max_width": "normal",
+                "width": "fit-content"
+              },
+              "blocks": {}
+            },
+            "b2_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Funcionan solos. Juntos, y en este orden, es cuando la piel cambia de verdad.</p>",
+                "type_preset": "paragraph",
+                "alignment": "center",
+                "max_width": "narrow",
+                "width": "fit-content"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "b0_text",
+            "b1_text",
+            "b2_text"
+          ]
+        },
+        "b1_group": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "gap": 40,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "width": "fill",
+            "custom_width": 100
+          },
+          "blocks": {
+            "b0_product_card": {
+              "type": "product-card",
+              "settings": {
+                "product": "rocio",
+                "product_card_gap": 10,
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "border": "none",
+                "border_radius": 0
+              },
+              "blocks": {
+                "b0_product_card_gallery": {
+                  "type": "_product-card-gallery",
+                  "settings": {
+                    "image_ratio": "landscape",
+                    "border": "none",
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "b1_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Paso 1</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content",
+                    "text_color": "#9F4A2C"
+                  },
+                  "blocks": {}
+                },
+                "b2_product_title": {
+                  "type": "product-title",
+                  "settings": {
+                    "type_preset": "h3",
+                    "width": "100%",
+                    "alignment": "left"
+                  },
+                  "blocks": {}
+                },
+                "b3_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Hidrata y calma · Tónico lácteo · 120 ml</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                },
+                "b4_price": {
+                  "type": "price",
+                  "settings": {
+                    "type_preset": "h5",
+                    "width": "100%",
+                    "alignment": "left",
+                    "show_sale_price_first": true
+                  },
+                  "blocks": {}
+                },
+                "b5_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Agua de salvado de arroz fermentada como base. Absorbe en 30 segundos, no deja residuo y la piel queda cómoda hasta la noche. Para todo tipo de piel, incluida la sensible.</p>",
+                    "type_preset": "paragraph",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "b0_product_card_gallery",
+                "b1_text",
+                "b2_product_title",
+                "b3_text",
+                "b4_price",
+                "b5_text"
+              ]
+            },
+            "b1_product_card": {
+              "type": "product-card",
+              "settings": {
+                "product": "aura",
+                "product_card_gap": 10,
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "border": "none",
+                "border_radius": 0
+              },
+              "blocks": {
+                "b0_product_card_gallery": {
+                  "type": "_product-card-gallery",
+                  "settings": {
+                    "image_ratio": "landscape",
+                    "border": "none",
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "b1_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Paso 2</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content",
+                    "text_color": "#9F4A2C"
+                  },
+                  "blocks": {}
+                },
+                "b2_product_title": {
+                  "type": "product-title",
+                  "settings": {
+                    "type_preset": "h3",
+                    "width": "100%",
+                    "alignment": "left"
+                  },
+                  "blocks": {}
+                },
+                "b3_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Ilumina y defiende · Sérum · 50 ml</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                },
+                "b4_price": {
+                  "type": "price",
+                  "settings": {
+                    "type_preset": "h5",
+                    "width": "100%",
+                    "alignment": "left",
+                    "show_sale_price_first": true
+                  },
+                  "blocks": {}
+                },
+                "b5_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Ácido tranexámico, alfa arbutina y niacinamida para un tono de aspecto más parejo, y ectoína para defender la piel del aire seco y la contaminación. Envase airless: los activos llegan intactos hasta la última pulsación.</p>",
+                    "type_preset": "paragraph",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "b0_product_card_gallery",
+                "b1_text",
+                "b2_product_title",
+                "b3_text",
+                "b4_price",
+                "b5_text"
+              ]
+            }
+          },
+          "block_order": [
+            "b0_product_card",
+            "b1_product_card"
+          ]
         }
       },
       "block_order": [
         "b0_group",
-        "b1_image"
+        "b1_group"
+      ]
+    },
+    "ritual": {
+      "type": "section",
+      "settings": {
+        "content_direction": "column",
+        "gap": 0,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
+        "section_width": "page-width",
+        "section_height": "",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      },
+      "blocks": {
+        "b0_nativa_relato": {
+          "type": "nativa-relato",
+          "settings": {
+            "imagen": "shopify://shop_images/nativa-manos-rocio.jpg",
+            "posicion": "izquierda",
+            "alto": "medio",
+            "separacion": 32
+          },
+          "blocks": {
+            "b0_group": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 8,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "flex-start",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "b0_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Cómo se usa</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content",
+                    "text_color": "#9F4A2C"
+                  },
+                  "blocks": {}
+                },
+                "b1_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Cinco minutos. Cuatro pasos. Cero complicación.</p>",
+                    "type_preset": "h2",
+                    "alignment": "left",
+                    "max_width": "normal",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "b0_text",
+                "b1_text"
+              ]
+            },
+            "b1_nativa_paso": {
+              "type": "nativa-paso",
+              "settings": {
+                "numero": "1",
+                "titulo": "ROCÍO, sobre piel limpia y húmeda",
+                "texto": "<p>Dos o tres pulsaciones. Absorbe en 30 segundos y deja la piel lista para lo que viene.</p>",
+                "mostrar_meta": true,
+                "producto": "rocio",
+                "duracion": "30 s",
+                "estilo": "numerado"
+              },
+              "blocks": {}
+            },
+            "b2_nativa_paso": {
+              "type": "nativa-paso",
+              "settings": {
+                "numero": "2",
+                "titulo": "AURA, una o dos pulsaciones",
+                "texto": "<p>En la palma y después presionando sobre rostro y cuello. Sin frotar: se absorbe solo.</p>",
+                "mostrar_meta": true,
+                "producto": "aura",
+                "duracion": "1 min",
+                "estilo": "numerado"
+              },
+              "blocks": {}
+            },
+            "b3_nativa_paso": {
+              "type": "nativa-paso",
+              "settings": {
+                "numero": "3",
+                "titulo": "Veinte segundos de espera",
+                "texto": "<p>Deja que AURA se asiente antes del siguiente paso. Es el único paso que no hace nada, y el que más se agradece.</p>",
+                "mostrar_meta": true,
+                "producto": "nada",
+                "duracion": "20 s",
+                "estilo": "numerado"
+              },
+              "blocks": {}
+            },
+            "b4_nativa_paso": {
+              "type": "nativa-paso",
+              "settings": {
+                "numero": "4",
+                "titulo": "De día, tu protector solar",
+                "texto": "<p>AURA no es protector solar. El SPF cierra el ritual de la mañana y cuida lo que ganaste.</p>",
+                "mostrar_meta": true,
+                "producto": "spf",
+                "duracion": "de día, siempre",
+                "estilo": "numerado"
+              },
+              "blocks": {}
+            },
+            "b5_group": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 16,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "b0_button": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Quiero mi Ritual",
+                    "link": "shopify://products/el-ritual",
+                    "style_class": "button"
+                  },
+                  "blocks": {}
+                },
+                "b1_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><a href=\"/pages/test-de-piel\">Hacer el test de piel · 40 segundos</a></p>",
+                    "type_preset": "paragraph",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "b0_button",
+                "b1_text"
+              ]
+            }
+          },
+          "block_order": [
+            "b0_group",
+            "b1_nativa_paso",
+            "b2_nativa_paso",
+            "b3_nativa_paso",
+            "b4_nativa_paso",
+            "b5_group"
+          ]
+        }
+      },
+      "block_order": [
+        "b0_nativa_relato"
       ]
     },
     "calma": {
@@ -1330,8 +1274,8 @@
         "vertical_on_mobile": true,
         "section_width": "full-width",
         "section_height": "medium",
-        "padding-block-start": 120,
-        "padding-block-end": 120,
+        "padding-block-start": 96,
+        "padding-block-end": 96,
         "background_media": "image",
         "background_image": "shopify://shop_images/nativa-calma.jpg",
         "background_image_position": "cover",
@@ -1343,23 +1287,26 @@
         "b0_text": {
           "type": "text",
           "settings": {
-            "text": "<p>Ciencia con alma</p>",
+            "text": "<p>Dos pasos. No diez.</p>",
             "type_preset": "h6",
             "alignment": "center",
             "max_width": "none",
-            "width": "100%",
+            "width": "fit-content",
             "text_color": "#F5EFE6"
           },
           "blocks": {}
         },
-        "b1_text": {
-          "type": "text",
+        "b1_jumbo_text": {
+          "type": "jumbo-text",
           "settings": {
-            "text": "<p>Veinte segundos de silencio</p>",
-            "type_preset": "h2",
+            "text": "Menos frascos. Mejor piel.",
+            "font": "heading",
             "alignment": "center",
-            "max_width": "normal",
-            "width": "100%",
+            "line_height": "1",
+            "letter_spacing": "-0.03em",
+            "case": "none",
+            "text_effect": "reveal",
+            "animation_repeat": false,
             "text_color": "#F5EFE6"
           },
           "blocks": {}
@@ -1367,11 +1314,11 @@
         "b2_text": {
           "type": "text",
           "settings": {
-            "text": "<p>Después de AURA, antes del protector solar. Ese silencio no es relleno: es el momento en que el ritual deja de ser una tarea.</p>",
+            "text": "<p>Un ritual de dos pasos se hace todos los días. Uno de diez se abandona en dos semanas.</p>",
             "type_preset": "paragraph",
             "alignment": "center",
             "max_width": "narrow",
-            "width": "100%",
+            "width": "fit-content",
             "text_color": "#F5EFE6"
           },
           "blocks": {}
@@ -1379,238 +1326,18 @@
       },
       "block_order": [
         "b0_text",
-        "b1_text",
+        "b1_jumbo_text",
         "b2_text"
       ]
     },
-    "resenas": {
+    "activos": {
       "type": "section",
       "settings": {
         "content_direction": "column",
-        "gap": 28,
-        "horizontal_alignment": "center",
+        "gap": 24,
+        "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "vertical_on_mobile": true,
-        "section_width": "page-width",
-        "section_height": "",
-        "padding-block-start": 72,
-        "padding-block-end": 72
-      },
-      "blocks": {
-        "b0_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Primer Círculo</p>",
-            "type_preset": "h6",
-            "alignment": "center",
-            "max_width": "none",
-            "width": "100%",
-            "text_color": "#9F4A2C"
-          },
-          "blocks": {}
-        },
-        "b1_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Probado antes de existir</p>",
-            "type_preset": "h2",
-            "alignment": "center",
-            "max_width": "normal",
-            "width": "100%"
-          },
-          "blocks": {}
-        },
-        "b2_image": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/nativa-circulo.jpg",
-            "image_ratio": "landscape",
-            "width": "100%",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "border": "none",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "b3_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Antes de elegir fórmula, un grupo de mujeres evaluó las propuestas de varios laboratorios: textura, absorción, aroma y cómo se sentía la piel.</p>",
-            "type_preset": "paragraph",
-            "alignment": "center",
-            "max_width": "narrow",
-            "width": "100%"
-          },
-          "blocks": {}
-        },
-        "b4_group": {
-          "type": "group",
-          "settings": {
-            "content_direction": "row",
-            "gap": 20,
-            "horizontal_alignment": "center",
-            "vertical_alignment": "flex-start",
-            "horizontal_alignment_flex_direction_column": "center",
-            "vertical_alignment_flex_direction_column": "flex-start",
-            "vertical_on_mobile": true,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "b0_group": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 6,
-                "horizontal_alignment": "center",
-                "vertical_alignment": "flex-start",
-                "horizontal_alignment_flex_direction_column": "center",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "vertical_on_mobile": true,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "padding-block-start": 20,
-                "padding-block-end": 20,
-                "padding-inline-start": 16,
-                "padding-inline-end": 16,
-                "width": "33%"
-              },
-              "blocks": {
-                "b0_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>[Reseña real pendiente — se llena con las primeras clientas después del lanzamiento]</p>",
-                    "type_preset": "paragraph",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "b0_text"
-              ]
-            },
-            "b1_group": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 6,
-                "horizontal_alignment": "center",
-                "vertical_alignment": "flex-start",
-                "horizontal_alignment_flex_direction_column": "center",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "vertical_on_mobile": true,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "padding-block-start": 20,
-                "padding-block-end": 20,
-                "padding-inline-start": 16,
-                "padding-inline-end": 16,
-                "width": "33%"
-              },
-              "blocks": {
-                "b0_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>[Reseña real pendiente — con foto de la clienta]</p>",
-                    "type_preset": "paragraph",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "b0_text"
-              ]
-            },
-            "b2_group": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 6,
-                "horizontal_alignment": "center",
-                "vertical_alignment": "flex-start",
-                "horizontal_alignment_flex_direction_column": "center",
-                "vertical_alignment_flex_direction_column": "flex-start",
-                "vertical_on_mobile": true,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "padding-block-start": 20,
-                "padding-block-end": 20,
-                "padding-inline-start": 16,
-                "padding-inline-end": 16,
-                "width": "33%"
-              },
-              "blocks": {
-                "b0_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>[Reseña real pendiente — objetivo: 5 reseñas por producto antes de pautar]</p>",
-                    "type_preset": "paragraph",
-                    "alignment": "center",
-                    "max_width": "none",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "b0_text"
-              ]
-            }
-          },
-          "block_order": [
-            "b0_group",
-            "b1_group",
-            "b2_group"
-          ]
-        },
-        "b5_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Estos espacios están vacíos a propósito: no publicamos reseñas que no existan. Se llenan con las primeras compradoras reales.</p>",
-            "type_preset": "h6",
-            "alignment": "center",
-            "max_width": "narrow",
-            "width": "100%"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "b0_text",
-        "b1_text",
-        "b2_image",
-        "b3_text",
-        "b4_group",
-        "b5_text"
-      ]
-    },
-    "garantia": {
-      "type": "section",
-      "settings": {
-        "content_direction": "row",
-        "gap": 44,
-        "horizontal_alignment": "center",
-        "vertical_alignment": "center",
-        "horizontal_alignment_flex_direction_column": "center",
+        "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "center",
         "vertical_on_mobile": true,
         "section_width": "page-width",
@@ -1623,12 +1350,12 @@
         "b0_group": {
           "type": "group",
           "settings": {
-            "content_direction": "column",
+            "content_direction": "row",
             "gap": 16,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
             "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-end",
             "vertical_on_mobile": true,
             "width_mobile": "fill",
             "custom_width_mobile": 100,
@@ -1636,17 +1363,386 @@
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0,
-            "width": "56%"
+            "width": "fill",
+            "custom_width": 100
+          },
+          "blocks": {
+            "b0_group": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 8,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "flex-start",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "flex-start",
+                "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "b0_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Lo que llevan</p>",
+                    "type_preset": "h6",
+                    "alignment": "left",
+                    "max_width": "none",
+                    "width": "fit-content",
+                    "text_color": "#9F4A2C"
+                  },
+                  "blocks": {}
+                },
+                "b1_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Siete activos. Ninguno de relleno.</p>",
+                    "type_preset": "h2",
+                    "alignment": "left",
+                    "max_width": "normal",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "b0_text",
+                "b1_text"
+              ]
+            },
+            "b1_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p><a href=\"/pages/ingredientes\">Ver todos los ingredientes</a></p>",
+                "type_preset": "paragraph",
+                "alignment": "left",
+                "max_width": "none",
+                "width": "fit-content"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "b0_group",
+            "b1_text"
+          ]
+        },
+        "b1_nativa_tira": {
+          "type": "nativa-tira",
+          "settings": {
+            "ancho": 19,
+            "separacion": 16,
+            "sangrar": true,
+            "aria": "Activos de las fórmulas"
+          },
+          "blocks": {
+            "b0_nativa_ingrediente": {
+              "type": "nativa-ingrediente",
+              "settings": {
+                "nombre": "Agua de salvado de arroz",
+                "texto": "<p>La base de la fórmula, entre 40 y 60 %. Es lo que da la textura lechosa y la sensación de piel hidratada.</p>",
+                "inci": "Oryza sativa bran water",
+                "en_rocio": true,
+                "en_aura": false,
+                "estilo": "tarjeta",
+                "enlace": "/pages/ingredientes"
+              },
+              "blocks": {}
+            },
+            "b1_nativa_ingrediente": {
+              "type": "nativa-ingrediente",
+              "settings": {
+                "nombre": "Ácido tranexámico",
+                "texto": "<p>Conocido por favorecer un tono de aspecto uniforme. Trabaja en equipo con la alfa arbutina y la niacinamida.</p>",
+                "inci": "Tranexamic acid",
+                "en_rocio": false,
+                "en_aura": true,
+                "estilo": "tarjeta",
+                "enlace": "/pages/ingredientes"
+              },
+              "blocks": {}
+            },
+            "b2_nativa_ingrediente": {
+              "type": "nativa-ingrediente",
+              "settings": {
+                "nombre": "Alfa arbutina",
+                "texto": "<p>Para que las manchas se noten menos con el uso constante. Suave, apto para pieles que se sienten sensibles.</p>",
+                "inci": "Alpha-arbutin",
+                "en_rocio": false,
+                "en_aura": true,
+                "estilo": "tarjeta",
+                "enlace": "/pages/ingredientes"
+              },
+              "blocks": {}
+            },
+            "b3_nativa_ingrediente": {
+              "type": "nativa-ingrediente",
+              "settings": {
+                "nombre": "Niacinamida",
+                "texto": "<p>Está en los dos pasos. Ayuda a que la piel se vea más pareja y se sienta cómoda.</p>",
+                "inci": "Niacinamide",
+                "en_rocio": true,
+                "en_aura": true,
+                "estilo": "tarjeta",
+                "enlace": "/pages/ingredientes"
+              },
+              "blocks": {}
+            },
+            "b4_nativa_ingrediente": {
+              "type": "nativa-ingrediente",
+              "settings": {
+                "nombre": "Ectoína",
+                "texto": "<p>Defensa diaria frente al estrés ambiental: aire seco, aire acondicionado, contaminación.</p>",
+                "inci": "Ectoin",
+                "en_rocio": false,
+                "en_aura": true,
+                "estilo": "tarjeta",
+                "enlace": "/pages/ingredientes"
+              },
+              "blocks": {}
+            },
+            "b5_nativa_ingrediente": {
+              "type": "nativa-ingrediente",
+              "settings": {
+                "nombre": "Centella asiática",
+                "texto": "<p>Calma y reconforta. Ideal para pieles que reaccionan con facilidad.</p>",
+                "inci": "Centella asiatica extract",
+                "en_rocio": true,
+                "en_aura": true,
+                "estilo": "tarjeta",
+                "enlace": "/pages/ingredientes"
+              },
+              "blocks": {}
+            },
+            "b6_nativa_ingrediente": {
+              "type": "nativa-ingrediente",
+              "settings": {
+                "nombre": "Ceramidas",
+                "texto": "<p>Refuerzan la sensación de una barrera sana. Hidratación que se siente todo el día.</p>",
+                "inci": "Ceramide NP",
+                "en_rocio": true,
+                "en_aura": false,
+                "estilo": "tarjeta",
+                "enlace": "/pages/ingredientes"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "b0_nativa_ingrediente",
+            "b1_nativa_ingrediente",
+            "b2_nativa_ingrediente",
+            "b3_nativa_ingrediente",
+            "b4_nativa_ingrediente",
+            "b5_nativa_ingrediente",
+            "b6_nativa_ingrediente"
+          ]
+        }
+      },
+      "block_order": [
+        "b0_group",
+        "b1_nativa_tira"
+      ]
+    },
+    "ahorro": {
+      "type": "section",
+      "settings": {
+        "content_direction": "column",
+        "gap": 0,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "vertical_on_mobile": true,
+        "section_width": "page-width",
+        "section_height": "",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      },
+      "blocks": {
+        "b0_nativa_ahorro": {
+          "type": "nativa-ahorro",
+          "settings": {
+            "producto_1": "rocio",
+            "desc_1": "Tónico lácteo · 120 ml",
+            "producto_2": "aura",
+            "desc_2": "Sérum · 50 ml",
+            "kit": "el-ritual",
+            "etiqueta_sueltos": "Por separado",
+            "etiqueta_kit": "El Ritual · los dos pasos",
+            "etiqueta_ahorro": "Ahorras",
+            "nota": "<p>Un frasco de cada dura entre 7 y 8 semanas de uso diario. Los dos se acaban juntos.</p>",
+            "mostrar_por_dia": true,
+            "dias": 52,
+            "mostrar_boton": true,
+            "boton_texto": "Quiero mi Ritual",
+            "pie": "Envío gratis · 30 días de garantía"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "b0_nativa_ahorro"
+      ]
+    },
+    "comprar": {
+      "type": "featured-product-information",
+      "settings": {
+        "product": "el-ritual",
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": true,
+        "gap": 40,
+        "background_color": "#EDE3D5",
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      },
+      "blocks": {
+        "media-gallery": {
+          "type": "_featured-product-information-carousel",
+          "static": true,
+          "settings": {
+            "aspect_ratio": "1/1.25",
+            "media_fit": "cover",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 64,
+            "thumbnail_radius": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 14,
+            "sticky_details_desktop": true
           },
           "blocks": {
             "b0_text": {
               "type": "text",
               "settings": {
-                "text": "<p>30 días</p>",
+                "text": "<p>El Ritual · ROCÍO 120 ml + AURA 50 ml</p>",
                 "type_preset": "h6",
                 "alignment": "left",
                 "max_width": "none",
+                "width": "fit-content",
+                "text_color": "#9F4A2C"
+              },
+              "blocks": {}
+            },
+            "b1_product_title": {
+              "type": "product-title",
+              "settings": {
+                "type_preset": "h2",
                 "width": "100%",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "b2_price": {
+              "type": "price",
+              "settings": {
+                "type_preset": "h5",
+                "width": "100%",
+                "alignment": "left",
+                "show_sale_price_first": true
+              },
+              "blocks": {}
+            },
+            "b3_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>· Hidratación que se siente desde el primer uso<br>· Tono de aspecto más parejo con el uso diario<br>· Defensa diaria frente al aire seco y la contaminación<br>· Sin fragancia intensa, apto para piel sensible</p>",
+                "type_preset": "paragraph",
+                "alignment": "left",
+                "max_width": "normal",
+                "width": "fit-content"
+              },
+              "blocks": {}
+            },
+            "b4_buy_buttons": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": false,
+                "show_pickup_availability": false
+              },
+              "blocks": {}
+            },
+            "b5_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Envío gratis · 30 días de garantía · De día, termina con SPF</p>",
+                "type_preset": "h6",
+                "alignment": "left",
+                "max_width": "none",
+                "width": "fit-content"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "b0_text",
+            "b1_product_title",
+            "b2_price",
+            "b3_text",
+            "b4_buy_buttons",
+            "b5_text"
+          ]
+        }
+      }
+    },
+    "garantia": {
+      "type": "media-with-content",
+      "settings": {
+        "media_position": "right",
+        "media_width": "medium",
+        "media_height": "60svh",
+        "section_width": "page-width",
+        "extend_media": false,
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      },
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/nativa-circulo.jpg",
+            "image_position": "cover"
+          },
+          "blocks": {}
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 16
+          },
+          "blocks": {
+            "b0_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>30 días para probarlo en tu piel</p>",
+                "type_preset": "h6",
+                "alignment": "left",
+                "max_width": "none",
+                "width": "fit-content",
                 "text_color": "#9F4A2C"
               },
               "blocks": {}
@@ -1654,22 +1750,22 @@
             "b1_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Si tu piel no se siente mejor, te devolvemos el dinero</p>",
+                "text": "<p>Si no notas la diferencia, te devolvemos el dinero</p>",
                 "type_preset": "h2",
                 "alignment": "left",
                 "max_width": "normal",
-                "width": "100%"
+                "width": "fit-content"
               },
               "blocks": {}
             },
             "b2_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Treinta días desde que recibes el pedido. Sin devolver el frasco a medias, sin preguntas incómodas. El riesgo lo asumimos nosotros, no tú.</p>",
+                "text": "<p>Treinta días desde que lo recibes. Sin devolver el frasco a medias ni explicar nada. En Australia llega en 3 a 5 días hábiles, con envío gratis.</p>",
                 "type_preset": "paragraph",
                 "alignment": "left",
                 "max_width": "normal",
-                "width": "100%"
+                "width": "fit-content"
               },
               "blocks": {}
             },
@@ -1678,7 +1774,7 @@
               "settings": {
                 "label": "Empezar sin riesgo",
                 "link": "shopify://products/el-ritual",
-                "style_class": "button"
+                "style_class": "button-secondary"
               },
               "blocks": {}
             }
@@ -1689,31 +1785,8 @@
             "b2_text",
             "b3_button"
           ]
-        },
-        "b1_image": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/nativa-caja-ritual.jpg",
-            "image_ratio": "portrait",
-            "width": "40%",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "border": "none",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
         }
-      },
-      "block_order": [
-        "b0_group",
-        "b1_image"
-      ]
+      }
     },
     "faq": {
       "type": "section",
@@ -1728,7 +1801,8 @@
         "section_width": "page-width",
         "section_height": "",
         "padding-block-start": 64,
-        "padding-block-end": 64
+        "padding-block-end": 64,
+        "background_color": "#EDE3D5"
       },
       "blocks": {
         "b0_text": {
@@ -1738,7 +1812,7 @@
             "type_preset": "h2",
             "alignment": "center",
             "max_width": "normal",
-            "width": "100%"
+            "width": "fit-content"
           },
           "blocks": {}
         },
@@ -1753,18 +1827,19 @@
             "b0_accordion_row": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "¿En cuánto tiempo se ve algo?",
-                "open_by_default": false
+                "heading": "¿Cuándo se nota?",
+                "open_by_default": true,
+                "icon": "none"
               },
               "blocks": {
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>La hidratación y el confort se sienten desde los primeros días. Los cambios de tono son otra historia: la piel se renueva por ciclos, y por eso el ritual de 3 meses es el que tiene sentido si lo que buscas es tono.</p>",
+                    "text": "<p>La hidratación y la comodidad, desde el primer uso. La textura, en unas semanas. El tono de aspecto más parejo pide constancia: dos o tres meses de uso diario, porque la piel se renueva por ciclos.</p>",
                     "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 }
@@ -1777,17 +1852,18 @@
               "type": "_accordion-row",
               "settings": {
                 "heading": "¿Sirve para piel sensible?",
-                "open_by_default": false
+                "open_by_default": false,
+                "icon": "none"
               },
               "blocks": {
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Sí. Las dos fórmulas evitan fragancias intensas y usan activos tolerados por piel sensible: pantenol, beta-glucano, ceramidas y alfa arbutina.</p>",
+                    "text": "<p>Sí. Las dos fórmulas evitan fragancias intensas y usan activos que la piel sensible tolera bien: pantenol, beta-glucano, ceramidas y alfa arbutina.</p>",
                     "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 }
@@ -1799,18 +1875,19 @@
             "b2_accordion_row": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "¿Puedo comprar solo uno?",
-                "open_by_default": false
+                "heading": "¿AURA reemplaza al protector solar?",
+                "open_by_default": false,
+                "icon": "none"
               },
               "blocks": {
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Puedes. Pero funcionan como sistema: ROCÍO prepara la piel para que AURA se distribuya mejor y se sienta más cómodo. Comprándolos juntos ahorras.</p>",
+                    "text": "<p>No. AURA cuida el tono y defiende la piel del estrés ambiental, pero el SPF es un producto aparte y no negociable. De día, el ritual termina con él.</p>",
                     "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 }
@@ -1822,18 +1899,19 @@
             "b3_accordion_row": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "¿A dónde envían?",
-                "open_by_default": false
+                "heading": "¿Cuánto dura cada frasco?",
+                "open_by_default": false,
+                "icon": "none"
               },
               "blocks": {
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Hoy despachamos desde bodega propia en Australia y Colombia: en esos dos países el envío es nacional, llega en 3 a 5 días hábiles y cuesta lo que cuesta un envío local, no uno internacional. Al resto del mundo, España y Estados Unidos incluidos, enviamos desde Australia. El precio se muestra en tu moneda y el costo exacto del envío aparece en el checkout antes de que pagues, siempre.</p>",
+                    "text": "<p>Entre 7 y 8 semanas con uso diario, los dos. Empiezan y se acaban juntos, así que no te quedas a medio ritual.</p>",
                     "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 }
@@ -1845,18 +1923,19 @@
             "b4_accordion_row": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "¿Reemplaza al protector solar?",
-                "open_by_default": false
+                "heading": "¿Por qué solo 1.000 rituales?",
+                "open_by_default": false,
+                "icon": "none"
               },
               "blocks": {
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>No, y desconfía de quien te diga lo contrario. AURA acompaña la luminosidad y la defensa frente al estrés ambiental, pero el SPF es un producto aparte y no negociable.</p>",
+                    "text": "<p>Es el primer lote. Preferimos producir poco y cuidar cada fórmula. Cuando se agote, el siguiente tarda unas semanas.</p>",
                     "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 }
@@ -1868,18 +1947,19 @@
             "b5_accordion_row": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "¿Por qué solo 1.000 rituales?",
-                "open_by_default": false
+                "heading": "¿Cuándo llega?",
+                "open_by_default": false,
+                "icon": "none"
               },
               "blocks": {
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>El primer lote son 500 rituales en Australia y 500 en Colombia. No producimos de más para poder cuidar la fórmula. Cuando se agote, el siguiente lote toma entre seis y ocho semanas.</p>",
+                    "text": "<p>En Australia, en 3 a 5 días hábiles, con envío gratis en El Ritual. El costo exacto para otros países aparece en el checkout antes de pagar.</p>",
                     "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 }
@@ -1892,17 +1972,18 @@
               "type": "_accordion-row",
               "settings": {
                 "heading": "¿Las fotos son del producto real?",
-                "open_by_default": false
+                "open_by_default": false,
+                "icon": "none"
               },
               "blocks": {
                 "b0_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Las imágenes que ves son renders de producción hechos con el arte final del envase. La fotografía del frasco físico se publica en cuanto lleguen las muestras de preproducción, y esta respuesta desaparece de aquí ese mismo día.</p>",
+                    "text": "<p>Son renders de producción con el arte final del envase. La fotografía del frasco físico se publica en cuanto lleguen las muestras de preproducción.</p>",
                     "type_preset": "paragraph",
                     "alignment": "left",
                     "max_width": "none",
-                    "width": "100%"
+                    "width": "fit-content"
                   },
                   "blocks": {}
                 }
@@ -1929,71 +2010,80 @@
       ]
     },
     "cierre": {
-      "type": "section",
+      "type": "hero",
       "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/nativa-ventana-luz.jpg",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
         "content_direction": "row",
-        "gap": 44,
-        "horizontal_alignment": "center",
-        "vertical_alignment": "center",
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
         "vertical_on_mobile": true,
-        "section_width": "page-width",
-        "section_height": "",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-end",
+        "gap": 40,
+        "section_width": "full-width",
+        "section_height": "large",
+        "toggle_overlay": true,
+        "overlay_color": "#2C1A0EB3",
+        "overlay_style": "solid",
+        "padding-block-start": 64,
+        "padding-block-end": 48
       },
       "blocks": {
         "b0_group": {
           "type": "group",
           "settings": {
             "content_direction": "column",
-            "gap": 18,
+            "gap": 14,
             "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
+            "vertical_alignment": "flex-start",
             "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
             "vertical_on_mobile": true,
             "width_mobile": "fill",
             "custom_width_mobile": 100,
-            "padding-block-start": 48,
-            "padding-block-end": 48,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0,
-            "width": "52%"
+            "width": "custom",
+            "custom_width": 52
           },
           "blocks": {
             "b0_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Los dos pasos · ROCÍO 120 ml + AURA 50 ml</p>",
+                "text": "<p>ROCÍO 120 ml + AURA 50 ml</p>",
                 "type_preset": "h6",
                 "alignment": "left",
                 "max_width": "none",
-                "width": "100%",
-                "text_color": "#9F4A2C"
+                "width": "fit-content",
+                "text_color": "#F5EFE6"
               },
               "blocks": {}
             },
             "b1_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Empieza tu ritual</p>",
+                "text": "<p>Empieza esta noche. Mañana la piel se siente distinta.</p>",
                 "type_preset": "h2",
                 "alignment": "left",
                 "max_width": "normal",
-                "width": "100%"
+                "width": "fit-content",
+                "text_color": "#F5EFE6"
               },
               "blocks": {}
             },
             "b2_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Un lote de 1.000 rituales, dos bodegas propias y treinta días para cambiar de opinión.</p>",
+                "text": "<p>Dos pasos, cinco minutos, treinta días para decidir. Si no notas la diferencia, te devolvemos el dinero.</p>",
                 "type_preset": "paragraph",
                 "alignment": "left",
                 "max_width": "normal",
-                "width": "100%"
+                "width": "fit-content",
+                "text_color": "#F5EFE6"
               },
               "blocks": {}
             },
@@ -2005,15 +2095,72 @@
                 "style_class": "button"
               },
               "blocks": {}
-            },
-            "b4_text": {
+            }
+          },
+          "block_order": [
+            "b0_text",
+            "b1_text",
+            "b2_text",
+            "b3_button"
+          ]
+        },
+        "b1_group": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 10,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "vertical_on_mobile": true,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "width": "custom",
+            "custom_width": 40
+          },
+          "blocks": {
+            "b0_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Envío gratis · 30 días de garantía · Pago seguro</p>",
+                "text": "<p>Avisos del lote</p>",
                 "type_preset": "h6",
                 "alignment": "left",
                 "max_width": "none",
-                "width": "100%"
+                "width": "fit-content",
+                "text_color": "#F5EFE6"
+              },
+              "blocks": {}
+            },
+            "b1_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Novedades del lote y consejos para sacarle más al ritual. Escribimos poco.</p>",
+                "type_preset": "paragraph",
+                "alignment": "left",
+                "max_width": "normal",
+                "width": "fit-content",
+                "text_color": "#F5EFE6"
+              },
+              "blocks": {}
+            },
+            "b2_email_signup": {
+              "type": "email-signup",
+              "settings": {
+                "width": "fill",
+                "heading": "",
+                "border_style": "all",
+                "input_style": "default",
+                "border_width": 1,
+                "border_radius": 2,
+                "style_class": "button-secondary",
+                "display_type": "text",
+                "label": "Avisarme",
+                "integrated_button": false
               },
               "blocks": {}
             }
@@ -2021,46 +2168,28 @@
           "block_order": [
             "b0_text",
             "b1_text",
-            "b2_text",
-            "b3_button",
-            "b4_text"
+            "b2_email_signup"
           ]
-        },
-        "b1_image": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/nativa-ventana-manana.jpg",
-            "image_ratio": "portrait",
-            "width": "48%",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "border": "none",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
         }
       },
       "block_order": [
         "b0_group",
-        "b1_image"
+        "b1_group"
       ]
     }
   },
   "order": [
+    "movimiento",
     "hero",
-    "lote",
-    "productos",
+    "marquesina",
+    "promesa",
     "beneficios",
-    "escalera",
+    "productos",
     "ritual",
     "calma",
-    "resenas",
+    "activos",
+    "ahorro",
+    "comprar",
     "garantia",
     "faq",
     "cierre"

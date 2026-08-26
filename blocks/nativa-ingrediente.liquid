@@ -1,0 +1,60 @@
+{%- comment -%}
+  NATIVA · Ingrediente
+  Tarjeta o fila de un activo: nombre, para qué, en qué producto va, INCI.
+  Cuando existan los metaobjetos `ingrediente`, este bloque los leerá; hoy el
+  contenido se escribe aquí. Regla: solo activos confirmados por el laboratorio.
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+-%}
+<div class="nativa-ing nativa-ing--{{ s.estilo }} nativa-rv" {{ block.shopify_attributes }}>
+  {%- if s.en_rocio or s.en_aura -%}
+    <p class="nativa-ing__en">
+      {%- if s.en_rocio -%}<span><i class="nativa-ing__punto nativa-ing__punto--rocio" aria-hidden="true"></i>ROCÍO</span>{%- endif -%}
+      {%- if s.en_aura -%}<span><i class="nativa-ing__punto nativa-ing__punto--aura" aria-hidden="true"></i>AURA</span>{%- endif -%}
+    </p>
+  {%- endif -%}
+  <h3 class="nativa-ing__nombre h5">{%- if s.enlace != blank -%}<a href="{{ s.enlace }}">{{ s.nombre }}</a>{%- else -%}{{ s.nombre }}{%- endif -%}</h3>
+  {%- if s.texto != blank -%}<div class="nativa-ing__texto rte">{{ s.texto }}</div>{%- endif -%}
+  {%- if s.inci != blank -%}<p class="nativa-ing__inci">{{ s.inci }}</p>{%- endif -%}
+</div>
+
+{% stylesheet %}
+  .nativa-ing { display: flex; flex-direction: column; gap: 0.5rem; }
+  .nativa-ing--tarjeta { background: var(--color-background); border: 1px solid rgb(var(--color-foreground-rgb) / 0.2); padding: 1.5rem; min-height: 15rem; }
+  .nativa-ing--fila { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; padding-block: 1rem; border-block-end: 1px solid rgb(var(--color-foreground-rgb) / 0.2); }
+  .nativa-ing--fila .nativa-ing__nombre { flex: 0 0 14rem; }
+  .nativa-ing--fila .nativa-ing__texto { flex: 1 1 20rem; }
+  .nativa-ing__en { margin: 0; font-size: 0.8rem; display: flex; gap: 0.75rem; }
+  .nativa-ing__en span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .nativa-ing__punto { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 1px solid var(--color-foreground); }
+  .nativa-ing__punto--aura { background: var(--color-foreground); }
+  .nativa-ing__nombre { margin: 0; }
+  .nativa-ing__nombre a { text-decoration: none; color: inherit; }
+  .nativa-ing__texto p { margin: 0; font-size: 0.9rem; opacity: 0.85; }
+  .nativa-ing__inci { margin: auto 0 0; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ingrediente",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "nombre", "label": "Nombre", "default": "Niacinamida" },
+    { "type": "richtext", "id": "texto", "label": "Para qué", "default": "<p>Ayuda a que la piel se vea más pareja y se sienta cómoda.</p>" },
+    { "type": "text", "id": "inci", "label": "Nombre INCI", "default": "Niacinamide" },
+    { "type": "checkbox", "id": "en_rocio", "label": "Está en ROCÍO", "default": true },
+    { "type": "checkbox", "id": "en_aura", "label": "Está en AURA", "default": true },
+    { "type": "url", "id": "enlace", "label": "Enlace (opcional)" },
+    {
+      "type": "select", "id": "estilo", "label": "Estilo",
+      "options": [ { "value": "tarjeta", "label": "Tarjeta" }, { "value": "fila", "label": "Fila" } ],
+      "default": "tarjeta"
+    }
+  ],
+  "presets": [
+    { "name": "Ingrediente · tarjeta", "category": "Custom", "settings": { "estilo": "tarjeta" } },
+    { "name": "Ingrediente · fila", "category": "Custom", "settings": { "estilo": "fila" } }
+  ]
+}
+{% endschema %}

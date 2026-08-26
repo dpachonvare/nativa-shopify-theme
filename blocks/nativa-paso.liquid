@@ -1,0 +1,75 @@
+{%- comment -%}
+  NATIVA · Paso del ritual
+  Número, título, texto, y de qué producto y cuánto dura. Reordenable en el editor.
+  Cuando existan los metaobjetos `paso_ritual`, este bloque los leerá; hoy el
+  contenido se escribe aquí.
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign etiqueta = ''
+  case s.producto
+    when 'rocio'
+      assign etiqueta = 'ROCÍO'
+    when 'aura'
+      assign etiqueta = 'AURA'
+    when 'spf'
+      assign etiqueta = 'Tu SPF'
+    when 'nada'
+      assign etiqueta = 'Nada'
+  endcase
+-%}
+<div class="nativa-paso nativa-paso--{{ s.estilo }} nativa-rv" {{ block.shopify_attributes }}>
+  {%- if s.numero != blank -%}<div class="nativa-paso__n" aria-hidden="true">{{ s.numero }}</div>{%- endif -%}
+  <div class="nativa-paso__cuerpo">
+    {%- if s.titulo != blank -%}<h3 class="nativa-paso__titulo h4">{% if s.numero != blank %}<span class="visually-hidden">Paso {{ s.numero }}: </span>{% endif %}{{ s.titulo }}</h3>{%- endif -%}
+    {%- if s.texto != blank -%}<div class="nativa-paso__texto rte">{{ s.texto }}</div>{%- endif -%}
+    {%- if s.mostrar_meta and etiqueta != blank -%}
+      <p class="nativa-paso__meta"><b>{{ etiqueta }}</b>{% if s.duracion != blank %}<span>{{ s.duracion }}</span>{% endif %}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .nativa-paso { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem 1.5rem; align-items: baseline; width: 100%; }
+  .nativa-paso--minimo { grid-template-columns: minmax(0, 1fr); }
+  .nativa-paso--minimo .nativa-paso__n { display: none; }
+  .nativa-paso__n {
+    font-family: var(--font-heading--family); font-size: clamp(2rem, 1.6rem + 2vw, 3.5rem); line-height: 1; font-weight: 400;
+    color: var(--color-primary-button-background); min-width: 1.6ch; font-variant-numeric: lining-nums;
+  }
+  .nativa-paso__cuerpo { display: flex; flex-direction: column; gap: 0.35rem; border-block-start: 1px solid rgb(var(--color-foreground-rgb) / 0.2); padding-block-start: 1rem; }
+  .nativa-paso__titulo { margin: 0; }
+  .nativa-paso__texto p { margin: 0; max-width: 60ch; }
+  .nativa-paso__meta { margin: 0.25rem 0 0; display: flex; gap: 0.6rem; flex-wrap: wrap; font-size: 0.85rem; opacity: 0.85; }
+  .nativa-paso__meta b { font-weight: 500; }
+  @media (min-width: 750px) { .nativa-paso { min-height: 30svh; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Paso del ritual",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "numero", "label": "Número", "default": "1" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "ROCÍO, sobre piel limpia y húmeda" },
+    { "type": "richtext", "id": "texto", "label": "Texto", "default": "<p>Dos o tres pulsaciones. Absorbe en 30 segundos y deja la piel lista para lo que viene.</p>" },
+    { "type": "checkbox", "id": "mostrar_meta", "label": "Mostrar producto y duración", "default": true },
+    {
+      "type": "select", "id": "producto", "label": "Producto de este paso",
+      "options": [ { "value": "rocio", "label": "ROCÍO" }, { "value": "aura", "label": "AURA" }, { "value": "spf", "label": "Tu SPF" }, { "value": "nada", "label": "Nada (espera)" } ],
+      "default": "rocio",
+      "visible_if": "{{ block.settings.mostrar_meta }}"
+    },
+    { "type": "text", "id": "duracion", "label": "Duración", "default": "30 s", "visible_if": "{{ block.settings.mostrar_meta }}" },
+    {
+      "type": "select", "id": "estilo", "label": "Estilo",
+      "options": [ { "value": "numerado", "label": "Con número grande" }, { "value": "minimo", "label": "Mínimo, sin número" } ],
+      "default": "numerado"
+    }
+  ],
+  "presets": [
+    { "name": "Paso · con producto", "category": "Custom", "settings": { "estilo": "numerado", "mostrar_meta": true } },
+    { "name": "Paso · mínimo", "category": "Custom", "settings": { "estilo": "minimo", "mostrar_meta": false } }
+  ]
+}
+{% endschema %}

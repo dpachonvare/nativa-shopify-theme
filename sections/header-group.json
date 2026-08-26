@@ -17,7 +17,7 @@
         "anuncio_nativa_0": {
           "type": "_announcement",
           "settings": {
-            "text": "Envío gratis en El Ritual · 30 días de garantía",
+            "text": "Envío gratis con El Ritual · 30 días de garantía",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
@@ -30,7 +30,7 @@
         "anuncio_nativa_1": {
           "type": "_announcement",
           "settings": {
-            "text": "Primer lote limitado a 1.000 rituales",
+            "text": "Primer lote: 1.000 rituales",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",

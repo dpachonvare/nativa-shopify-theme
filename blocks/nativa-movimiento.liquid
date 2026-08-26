@@ -1,0 +1,161 @@
+{%- comment -%}
+  NATIVA · Movimiento
+  Bloque invisible que enciende la capa de movimiento de la home y, si se quiere,
+  la barra de oferta fija y el prerender de las fichas. Se coloca una sola vez.
+  Todo el CSS de aparición corre en el compositor (animation-timeline) y queda
+  dentro de prefers-reduced-motion. Si el navegador no lo entiende, la página
+  queda completa y comprable.
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign distancia = '22px'
+  if s.intensidad == 'suave'
+    assign distancia = '12px'
+  endif
+  assign producto = s.barra_producto
+-%}
+<div class="nativa-movimiento" {{ block.shopify_attributes }} style="display:none" aria-hidden="true"></div>
+
+{%- if s.encendido -%}
+  <style>
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes nativa-reveal {
+          from { opacity: 0; transform: translateY({{ distancia }}); }
+          to { opacity: 1; transform: none; }
+        }
+        /* Un reveal por bloque de primer nivel en cada sección. */
+        .section-content-wrapper > *,
+        .nativa-rv {
+          animation: nativa-reveal linear both;
+          animation-timeline: view();
+          animation-range: entry 8% entry 55%;
+        }
+        {%- if s.escalonado -%}
+        .layout-panel-flex--row > .nativa-rv:nth-child(2),
+        .section-content-wrapper .layout-panel-flex--row > .group-block:nth-child(2) { animation-range: entry 14% entry 61%; }
+        .layout-panel-flex--row > .nativa-rv:nth-child(3),
+        .section-content-wrapper .layout-panel-flex--row > .group-block:nth-child(3) { animation-range: entry 20% entry 67%; }
+        .layout-panel-flex--row > .nativa-rv:nth-child(4),
+        .section-content-wrapper .layout-panel-flex--row > .group-block:nth-child(4) { animation-range: entry 26% entry 73%; }
+        {%- endif -%}
+        /* El hero nunca se anima de entrada: es el LCP. */
+        [id$="__hero"] .section-content-wrapper > *,
+        [id$="__hero"] .nativa-rv,
+        [id$="__movimiento"] .section-content-wrapper > * {
+          animation: none; opacity: 1; transform: none;
+        }
+      }
+    }
+  </style>
+{%- endif -%}
+
+{%- if s.prerender and template.name == 'index' -%}
+  <script type="speculationrules">
+    {"prerender":[{"where":{"href_matches":"/products/*"},"eagerness":"moderate"}]}
+  </script>
+{%- endif -%}
+
+{%- if s.barra_activa and producto != blank and producto.available -%}
+  <aside class="nativa-oferta" aria-label="{{ producto.title | escape }}">
+    <span class="nativa-oferta__avance" aria-hidden="true"></span>
+    <div class="nativa-oferta__in">
+      <p class="nativa-oferta__txt">
+        <strong>{{ producto.title }}</strong>
+        {%- if s.barra_subtitulo != blank -%}<span class="nativa-oferta__sub">{{ s.barra_subtitulo }}</span>{%- endif -%}
+      </p>
+      <p class="nativa-oferta__precio">
+        {%- if producto.compare_at_price > producto.price -%}<s>{{ producto.compare_at_price | money }}</s>{%- endif -%}
+        <b>{{ producto.price | money }}</b>
+      </p>
+      <a class="button nativa-oferta__cta" href="{{ producto.url }}">{{ s.barra_texto | default: 'Ver' }}</a>
+    </div>
+  </aside>
+{%- endif -%}
+
+{% stylesheet %}
+  /* ---- NATIVA · capa de marca ---------------------------------------- */
+  /* Sin sombras: en paleta cálida ensucian. La profundidad viene del cambio de superficie. */
+  .shadow, [class*='--shadow'] { box-shadow: none !important; }
+  .rte p, .prose p { max-width: 68ch; }
+  .image-block img { border-radius: 0; }
+
+  /* ---- Barra de oferta fija (solo si el bloque la enciende) ----------- */
+  .nativa-oferta {
+    position: fixed; inset-inline: 0; inset-block-end: 0; z-index: var(--layer-sticky, 8);
+    background: var(--color-background); color: var(--color-foreground);
+    border-block-start: 1px solid rgb(var(--color-foreground-rgb) / 0.18);
+    padding: 0.5rem var(--page-margin, 1rem);
+    padding-block-end: max(0.5rem, env(safe-area-inset-bottom));
+  }
+  .nativa-oferta__in { max-width: var(--page-width, 78rem); margin-inline: auto; display: flex; align-items: center; gap: 1rem; }
+  .nativa-oferta__txt { margin: 0; display: flex; flex-direction: column; line-height: 1.2; }
+  .nativa-oferta__txt strong { font-weight: 500; }
+  .nativa-oferta__sub { display: none; font-size: 0.85rem; opacity: 0.75; }
+  .nativa-oferta__precio { margin: 0 0 0 auto; display: flex; align-items: baseline; gap: 0.4rem; white-space: nowrap; }
+  .nativa-oferta__precio s { font-size: 0.85rem; opacity: 0.7; }
+  .nativa-oferta__precio b { font-size: 1.15rem; font-weight: 500; }
+  .nativa-oferta__cta { flex: 0 0 auto; }
+  .nativa-oferta__avance {
+    position: absolute; inset-block-start: -1px; inset-inline-start: 0; height: 2px; width: 100%;
+    background: var(--color-primary-button-background); transform: scaleX(1); transform-origin: left center;
+  }
+  @media (min-width: 750px) { .nativa-oferta__sub { display: block; } }
+  body:has(.nativa-oferta) .shopify-section-group-footer-group { padding-block-end: 4.5rem; }
+
+  /* La línea de tiempo con nombre vive en el scroller real de Horizon (.page-wrapper),
+     no en el documento. scroll(root) apuntaría a un elemento que nunca se mueve. */
+  .page-wrapper { scroll-timeline: --nativa-pagina block; }
+  html { timeline-scope: --nativa-pagina; }
+  @keyframes nativa-barra-entra { from { transform: translateY(105%); } to { transform: translateY(0); } }
+  @keyframes nativa-avance { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @supports (animation-timeline: scroll()) and selector(:has(*)) {
+    @media (prefers-reduced-motion: no-preference) {
+      body:has(.page-wrapper) .nativa-oferta {
+        transform: translateY(105%);
+        animation: nativa-barra-entra linear both;
+        animation-timeline: --nativa-pagina;
+        animation-range: 55vh 88vh;
+      }
+      body:has(.page-wrapper) .nativa-oferta__avance {
+        animation: nativa-avance linear both;
+        animation-timeline: --nativa-pagina;
+      }
+    }
+  }
+
+  /* Micro-interacción: la foto respira al pasar el cursor. Solo transform. */
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .nativa-foto-viva { overflow: hidden; }
+    .nativa-foto-viva img { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .nativa-foto-viva:hover img { transform: scale(1.03); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "NATIVA · Movimiento",
+  "tag": null,
+  "settings": [
+    { "type": "header", "content": "Aparición al hacer scroll" },
+    { "type": "checkbox", "id": "encendido", "label": "Encender la aparición al hacer scroll", "default": true },
+    {
+      "type": "select", "id": "intensidad", "label": "Intensidad",
+      "options": [ { "value": "suave", "label": "Suave" }, { "value": "normal", "label": "Normal" } ],
+      "default": "normal",
+      "visible_if": "{{ block.settings.encendido }}"
+    },
+    { "type": "checkbox", "id": "escalonado", "label": "Escalonar los elementos en fila (aparecen uno tras otro)", "default": true, "visible_if": "{{ block.settings.encendido }}" },
+    { "type": "header", "content": "Barra de oferta fija" },
+    { "type": "checkbox", "id": "barra_activa", "label": "Mostrar la barra de oferta al bajar", "default": true },
+    { "type": "product", "id": "barra_producto", "label": "Producto de la barra" },
+    { "type": "text", "id": "barra_subtitulo", "label": "Subtítulo (solo escritorio)", "default": "ROCÍO 120 ml + AURA 50 ml", "visible_if": "{{ block.settings.barra_activa }}" },
+    { "type": "text", "id": "barra_texto", "label": "Texto del botón", "default": "Ver", "visible_if": "{{ block.settings.barra_activa }}" },
+    { "type": "header", "content": "Velocidad" },
+    { "type": "checkbox", "id": "prerender", "label": "Preparar las fichas de producto antes del clic (prerender)", "default": true }
+  ],
+  "presets": [
+    { "name": "NATIVA · Movimiento", "category": "Custom" }
+  ]
+}
+{% endschema %}

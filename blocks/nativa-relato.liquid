@@ -1,0 +1,79 @@
+{%- comment -%}
+  NATIVA · Relato con imagen fija
+  Dos columnas: la foto se queda quieta (position: sticky) mientras los bloques
+  de la derecha pasan. 0 KB de JavaScript. En móvil se apila y la foto no se fija.
+  Dentro van bloques de Horizon o de NATIVA (pasos, textos, botones).
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign alto = '80svh'
+  if s.alto == 'bajo'
+    assign alto = '60svh'
+  elsif s.alto == 'alto'
+    assign alto = '92svh'
+  endif
+-%}
+<div
+  class="nativa-relato nativa-relato--{{ s.posicion }}{% if s.fondo != blank %} nativa-relato--fondo{% endif %}"
+  style="--nativa-relato-alto: {{ alto }};{% if s.fondo != blank %} --nativa-relato-fondo: {{ s.fondo }};{% endif %} --nativa-relato-gap: {{ s.separacion }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="nativa-relato__fija">
+    {%- if s.imagen != blank -%}
+      <div class="nativa-relato__media">
+        {{ s.imagen | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 768, 1024, 1400, 1600', sizes: '(min-width: 750px) 44vw, 100vw', alt: s.imagen.alt | escape }}
+      </div>
+    {%- else -%}
+      <div class="nativa-relato__media nativa-relato__media--vacio">{{ 'image' | placeholder_svg_tag }}</div>
+    {%- endif -%}
+  </div>
+  <div class="nativa-relato__pasa">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .nativa-relato { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--nativa-relato-gap, 32px); width: 100%; }
+  .nativa-relato--fondo { background: var(--nativa-relato-fondo); }
+  .nativa-relato__media { overflow: hidden; aspect-ratio: 4 / 5; max-height: 60svh; }
+  .nativa-relato__media img, .nativa-relato__media svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .nativa-relato__media img { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .nativa-relato__media:hover img { transform: scale(1.03); }
+  }
+  .nativa-relato__pasa { display: flex; flex-direction: column; gap: var(--nativa-relato-gap, 32px); min-width: 0; }
+  @media (min-width: 750px) {
+    .nativa-relato { grid-template-columns: 44fr 56fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+    .nativa-relato--derecha .nativa-relato__fija { order: 2; }
+    .nativa-relato__fija { position: sticky; top: calc(var(--header-height, 0px) + 1.5rem); }
+    .nativa-relato__media { aspect-ratio: 4 / 5; max-height: min(var(--nativa-relato-alto), calc(100svh - var(--header-height, 0px) - 3rem)); }
+    .nativa-relato__pasa { padding-block: 1.5rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Relato · imagen fija",
+  "tag": null,
+  "blocks": [ { "type": "@theme" }, { "type": "@app" } ],
+  "settings": [
+    { "type": "image_picker", "id": "imagen", "label": "Foto que se queda fija" },
+    {
+      "type": "select", "id": "posicion", "label": "Posición de la foto en escritorio",
+      "options": [ { "value": "izquierda", "label": "Izquierda" }, { "value": "derecha", "label": "Derecha" } ],
+      "default": "izquierda"
+    },
+    {
+      "type": "select", "id": "alto", "label": "Alto máximo de la foto",
+      "options": [ { "value": "bajo", "label": "Bajo (60 % de la pantalla)" }, { "value": "medio", "label": "Medio (80 %)" }, { "value": "alto", "label": "Alto (92 %)" } ],
+      "default": "medio"
+    },
+    { "type": "range", "id": "separacion", "label": "Separación entre los bloques", "min": 8, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "color", "id": "fondo", "label": "Color de fondo (opcional)" }
+  ],
+  "presets": [
+    { "name": "Relato · imagen fija", "category": "Custom", "settings": { "posicion": "izquierda" } },
+    { "name": "Relato · imagen fija derecha", "category": "Custom", "settings": { "posicion": "derecha" } }
+  ]
+}
+{% endschema %}

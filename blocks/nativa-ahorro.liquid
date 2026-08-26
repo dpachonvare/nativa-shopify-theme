@@ -1,0 +1,97 @@
+{%- comment -%}
+  NATIVA · Ahorro del ritual
+  Los dos frascos sueltos contra el kit. Las cifras salen de los precios reales de
+  Shopify, así que son correctas en cualquier moneda y nunca quedan desfasadas.
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign p1 = s.producto_1
+  assign p2 = s.producto_2
+  assign kit = s.kit
+  assign listo = false
+  if p1 != blank and p2 != blank and kit != blank
+    assign listo = true
+    assign sueltos = p1.price | plus: p2.price
+    assign ahorro = sueltos | minus: kit.price
+  endif
+-%}
+<div class="nativa-ahorro{% unless listo %} nativa-ahorro--vacio{% endunless %}" {{ block.shopify_attributes }}>
+  {%- if listo -%}
+    <div class="nativa-ahorro__col nativa-ahorro__col--sueltos nativa-rv">
+      <p class="nativa-ahorro__k">{{ s.etiqueta_sueltos }}</p>
+      <ul class="nativa-ahorro__lista">
+        <li><span>{{ p1.title }}{% if s.desc_1 != blank %} · {{ s.desc_1 }}{% endif %}</span><b>{{ p1.price | money }}</b></li>
+        <li><span>{{ p2.title }}{% if s.desc_2 != blank %} · {{ s.desc_2 }}{% endif %}</span><b>{{ p2.price | money }}</b></li>
+      </ul>
+      <p class="nativa-ahorro__total"><span class="nativa-tachado">{{ sueltos | money }}</span></p>
+    </div>
+    <div class="nativa-ahorro__col nativa-ahorro__col--kit nativa-rv">
+      <p class="nativa-ahorro__k nativa-ahorro__k--kit">{{ s.etiqueta_kit }}</p>
+      <p class="nativa-ahorro__precio">{{ kit.price | money }}</p>
+      {%- if ahorro > 0 -%}<p class="nativa-ahorro__badge">{{ s.etiqueta_ahorro }} {{ ahorro | money }}</p>{%- endif -%}
+      {%- if s.mostrar_por_dia and s.dias > 0 -%}<p class="nativa-ahorro__dia">{{ kit.price | divided_by: s.dias | money }} al día</p>{%- endif -%}
+      {%- if s.nota != blank -%}<div class="nativa-ahorro__nota rte">{{ s.nota }}</div>{%- endif -%}
+      {%- if s.mostrar_boton -%}<a class="button nativa-ahorro__cta" href="{{ kit.url }}">{{ s.boton_texto }}</a>{%- endif -%}
+      {%- if s.pie != blank -%}<p class="nativa-ahorro__pie">{{ s.pie }}</p>{%- endif -%}
+    </div>
+  {%- else -%}
+    <p class="nativa-ahorro__aviso">Elige los dos productos sueltos y el kit en los ajustes del bloque.</p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .nativa-ahorro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; width: 100%; max-width: 60rem; margin-inline: auto;
+    background: rgb(var(--color-foreground-rgb) / 0.2); border: 1px solid rgb(var(--color-foreground-rgb) / 0.2); }
+  .nativa-ahorro__col { background: var(--color-background); padding: 2.5rem 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .nativa-ahorro__col--kit { background: rgb(var(--color-foreground-rgb) / 0.06); }
+  .nativa-ahorro__k { margin: 0; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+  .nativa-ahorro__k--kit { color: var(--color-primary-button-background); opacity: 1; }
+  .nativa-ahorro__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  .nativa-ahorro__lista li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / 0.15); padding-block-end: 0.5rem; font-variant-numeric: tabular-nums; }
+  .nativa-ahorro__lista b { font-weight: 500; white-space: nowrap; }
+  .nativa-ahorro__total { margin: 0.25rem 0 0; font-size: 1.25rem; opacity: 0.75; }
+  .nativa-tachado { position: relative; display: inline-block; }
+  .nativa-tachado::after { content: ""; position: absolute; inset-inline: -3%; inset-block-start: 52%; height: 1px; background: currentColor; transform: scaleX(1); transform-origin: left center; }
+  .nativa-ahorro__precio { font-family: var(--font-heading--family); font-size: clamp(2rem, 1.6rem + 2vw, 3.5rem); line-height: 1; margin: 0; }
+  .nativa-ahorro__badge { align-self: flex-start; margin: 0; padding: 0.35em 0.8em; background: var(--color-primary-button-background); color: var(--color-primary-button-text);
+    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .nativa-ahorro__dia { margin: 0; font-size: 0.95rem; font-weight: 500; }
+  .nativa-ahorro__nota p { margin: 0; font-size: 0.9rem; max-width: 34ch; opacity: 0.85; }
+  .nativa-ahorro__cta { align-self: flex-start; margin-block-start: 0.25rem; }
+  .nativa-ahorro__pie { margin: 0; font-size: 0.85rem; opacity: 0.8; }
+  .nativa-ahorro__aviso { margin: 0; padding: 1.5rem; background: var(--color-background); }
+  @media (min-width: 750px) { .nativa-ahorro { grid-template-columns: 1fr 1fr; } }
+  @keyframes nativa-tacha { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .nativa-tachado::after { animation: nativa-tacha linear both; animation-timeline: view(); animation-range: entry 25% entry 65%; }
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ahorro del ritual",
+  "tag": null,
+  "settings": [
+    { "type": "header", "content": "Productos" },
+    { "type": "product", "id": "producto_1", "label": "Producto suelto 1" },
+    { "type": "text", "id": "desc_1", "label": "Descriptor corto 1", "default": "Tónico lácteo · 120 ml" },
+    { "type": "product", "id": "producto_2", "label": "Producto suelto 2" },
+    { "type": "text", "id": "desc_2", "label": "Descriptor corto 2", "default": "Sérum · 50 ml" },
+    { "type": "product", "id": "kit", "label": "El kit" },
+    { "type": "header", "content": "Textos" },
+    { "type": "text", "id": "etiqueta_sueltos", "label": "Etiqueta de los sueltos", "default": "Por separado" },
+    { "type": "text", "id": "etiqueta_kit", "label": "Etiqueta del kit", "default": "El Ritual · los dos pasos" },
+    { "type": "text", "id": "etiqueta_ahorro", "label": "Palabra antes de la cifra de ahorro", "default": "Ahorras" },
+    { "type": "checkbox", "id": "mostrar_por_dia", "label": "Mostrar el coste por día (precio del kit entre los días que dura)", "default": true },
+    { "type": "range", "id": "dias", "label": "Días que dura el kit", "min": 14, "max": 120, "step": 1, "default": 52, "visible_if": "{{ block.settings.mostrar_por_dia }}" },
+    { "type": "richtext", "id": "nota", "label": "Nota", "default": "<p>Un frasco de cada dura entre 7 y 8 semanas de uso diario. Los dos se acaban juntos.</p>" },
+    { "type": "checkbox", "id": "mostrar_boton", "label": "Mostrar botón", "default": true },
+    { "type": "text", "id": "boton_texto", "label": "Texto del botón", "default": "Quiero mi Ritual", "visible_if": "{{ block.settings.mostrar_boton }}" },
+    { "type": "text", "id": "pie", "label": "Línea final", "default": "Envío gratis · 30 días de garantía" }
+  ],
+  "presets": [ { "name": "Ahorro del ritual", "category": "Custom" } ]
+}
+{% endschema %}
