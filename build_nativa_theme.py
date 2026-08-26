@@ -27,13 +27,17 @@ import json, sys, os, re, collections
 CACAO   = "#2C1A0E"   # texto
 # Terracota es el ÚNICO color de acción: botones, precio, enlaces.
 # Se usa #A34E2E y no el #B85C38 de la guía de marca por contraste:
-#   #B85C38 sobre marfil = 3.97:1  -> falla WCAG AA para texto normal (4.5:1)
-#   #A34E2E sobre marfil = 4.98:1  -> pasa
+#   #B85C38  marfil 3.97 · lino 3.58  -> falla en las dos superficies
+#   #A34E2E  marfil 4.98 · lino 4.49  -> falla sobre lino por una centesima
+#   #9F4A2C  marfil 5.26 · lino 4.74  -> pasa en las dos, con margen
+# Siete de los catorce usos de terracota caen sobre secciones de fondo
+# lino (lote, ritual, garantia y la tarjeta destacada de la escalera),
+# que es la superficie mas exigente. Se valida contra las dos.
 # NATIVA usa terracota casi siempre a tamaños chicos (kickers de 12 px y
 # etiquetas de botón de 16 px), justo donde 3.97:1 no alcanza. Es el
 # oscurecimiento mínimo que pasa; a ojo sigue siendo la misma terracota.
 # La guía de marca ya advertía "nunca pongas texto de párrafo en terracota".
-TERRA     = "#A34E2E"   # terracota de trabajo — pasa AA sobre marfil
+TERRA     = "#9F4A2C"   # terracota de trabajo — pasa AA sobre marfil Y sobre lino
 TERRA_REF = "#B85C38"   # terracota de referencia de marca — solo formato grande
 ARENA   = "#D9C4A8"   # bordes suaves
 LINO    = "#EDE3D5"   # superficie elevada
@@ -465,6 +469,55 @@ def aplicar_home(root):
 
 
 # ═══════════════════════════════════════════════════════════════════════════
+# 4 · AUTOCHEQUEO DE CONTRASTE
+#     Se corre en cada build. Recorre la home resolviendo, para cada nodo de
+#     texto, el fondo que hereda de su ancestro mas cercano — no el fondo de
+#     pagina. Ese fue el bug: terracota pasaba sobre marfil y fallaba sobre
+#     lino, y mirar solo el fondo de pagina no lo mostraba.
+# ═══════════════════════════════════════════════════════════════════════════
+UMBRAL_AA = 4.5   # WCAG 2.1 AA, texto normal
+
+def _lum(hexcolor):
+    c = hexcolor.lstrip('#')
+    r, g, b = (int(c[i:i+2], 16) / 255 for i in (0, 2, 4))
+    f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+def _ratio(a, b):
+    hi, lo = sorted((_lum(a), _lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+def verificar_contraste(doc, verbose=True):
+    fallos, revisados = [], 0
+
+    def caminar(nodo, fondo, ruta):
+        nonlocal revisados
+        fondo = nodo.get('settings', {}).get('background_color') or fondo
+        if nodo.get('type') == 'text':
+            tinta = nodo['settings'].get('text_color') or CACAO
+            if tinta.startswith('#'):
+                revisados += 1
+                r = _ratio(tinta, fondo)
+                if r < UMBRAL_AA:
+                    fallos.append((ruta, tinta, fondo, r))
+        for k in nodo.get('block_order', []):
+            caminar(nodo['blocks'][k], fondo, f"{ruta}/{k}")
+
+    for nombre in doc['order']:
+        caminar(doc['sections'][nombre], MARFIL, nombre)
+
+    if verbose:
+        print(f"Contraste: {revisados} nodos de texto revisados contra su fondo heredado.")
+        if fallos:
+            print(f"  {len(fallos)} POR DEBAJO de {UMBRAL_AA}:1 —")
+            for ruta, t, f_, r in fallos:
+                print(f"    {ruta}: {t} sobre {f_} = {r:.2f}:1")
+        else:
+            print(f"  todos >= {UMBRAL_AA}:1 (WCAG AA texto normal) OK")
+    return fallos
+
+
+# ═══════════════════════════════════════════════════════════════════════════
 def main(root='.'):
     faltan = [d for d in ('config', 'assets', 'snippets', 'templates', 'blocks', 'sections')
               if not os.path.isdir(os.path.join(root, d))]
@@ -474,6 +527,10 @@ def main(root='.'):
     print("NATIVA aplicado sobre Horizon. Archivos escritos:")
     for t in tocados:
         print("  ", os.path.relpath(t, root))
+    print()
+    fallos = verificar_contraste(home())
+    if fallos:
+        sys.exit("Build detenido: hay texto por debajo del umbral de contraste.")
 
 if __name__ == '__main__':
     main(sys.argv[1] if len(sys.argv) > 1 else '.')
