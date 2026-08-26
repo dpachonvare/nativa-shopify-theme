@@ -79,7 +79,7 @@
     "color_palette": {
       "background": "#F5EFE6",
       "foreground": "#2C1A0E",
-      "color1": "#B85C38",
+      "color1": "#A34E2E",
       "color2": "#EDE3D5",
       "color3": "#D9C4A8"
     },
@@ -162,7 +162,7 @@
       "color_palette": {
         "background": "#F5EFE6",
         "foreground": "#2C1A0E",
-        "color1": "#B85C38",
+        "color1": "#A34E2E",
         "color2": "#EDE3D5",
         "color3": "#D9C4A8"
       },

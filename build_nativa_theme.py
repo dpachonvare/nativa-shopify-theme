@@ -25,7 +25,16 @@ import json, sys, os, re, collections
 
 # ─── Paleta NATIVA ────────────────────────────────────────────────────────
 CACAO   = "#2C1A0E"   # texto
-TERRA   = "#B85C38"   # ÚNICO color de acción: botones, precio, enlaces
+# Terracota es el ÚNICO color de acción: botones, precio, enlaces.
+# Se usa #A34E2E y no el #B85C38 de la guía de marca por contraste:
+#   #B85C38 sobre marfil = 3.97:1  -> falla WCAG AA para texto normal (4.5:1)
+#   #A34E2E sobre marfil = 4.98:1  -> pasa
+# NATIVA usa terracota casi siempre a tamaños chicos (kickers de 12 px y
+# etiquetas de botón de 16 px), justo donde 3.97:1 no alcanza. Es el
+# oscurecimiento mínimo que pasa; a ojo sigue siendo la misma terracota.
+# La guía de marca ya advertía "nunca pongas texto de párrafo en terracota".
+TERRA     = "#A34E2E"   # terracota de trabajo — pasa AA sobre marfil
+TERRA_REF = "#B85C38"   # terracota de referencia de marca — solo formato grande
 ARENA   = "#D9C4A8"   # bordes suaves
 LINO    = "#EDE3D5"   # superficie elevada
 MARFIL  = "#F5EFE6"   # superficie de página
@@ -122,7 +131,8 @@ CSS = f"""/* ============================================================
 
 :root {{
   --cacao:      {CACAO};
-  --terracota:  {TERRA};
+  --terracota:      {TERRA};      /* de trabajo: pasa AA sobre marfil */
+  --terracota-marca:{TERRA_REF};  /* referencia de marca: solo formato grande */
   --arena:      {ARENA};
   --lino:       {LINO};
   --marfil:     {MARFIL};
