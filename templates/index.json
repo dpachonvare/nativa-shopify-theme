@@ -166,7 +166,7 @@
         "b0_text": {
           "type": "text",
           "settings": {
-            "text": "<p>Primer lote limitado a 1.000 unidades</p>",
+            "text": "<p>Primer lote limitado a 1.000 rituales</p>",
             "type_preset": "h6",
             "alignment": "center",
             "max_width": "none",
@@ -259,7 +259,7 @@
                 "b0_image": {
                   "type": "image",
                   "settings": {
-                    "image": "shopify://shop_images/nativa-rocio.jpg",
+                    "image": "shopify://shop_images/nativa-frasco-rocio.jpg",
                     "image_ratio": "portrait",
                     "width": "fill",
                     "custom_width": 100,
@@ -349,7 +349,7 @@
                 "b0_image": {
                   "type": "image",
                   "settings": {
-                    "image": "shopify://shop_images/nativa-aura.jpg",
+                    "image": "shopify://shop_images/nativa-frasco-aura.jpg",
                     "image_ratio": "portrait",
                     "width": "fill",
                     "custom_width": 100,
@@ -1296,7 +1296,7 @@
         "b1_image": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/nativa-manos.jpg",
+            "image": "shopify://shop_images/nativa-manos-rocio.jpg",
             "image_ratio": "portrait",
             "width": "45%",
             "custom_width": 100,
@@ -1693,7 +1693,7 @@
         "b1_image": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/nativa-ritual.jpg",
+            "image": "shopify://shop_images/nativa-caja-ritual.jpg",
             "image_ratio": "portrait",
             "width": "40%",
             "custom_width": 100,
@@ -1868,7 +1868,7 @@
             "b5_accordion_row": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "¿Por qué solo 1.000 unidades?",
+                "heading": "¿Por qué solo 1.000 rituales?",
                 "open_by_default": false
               },
               "blocks": {
@@ -1989,7 +1989,7 @@
             "b2_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Un lote de 1.000 unidades, dos bodegas propias y treinta días para cambiar de opinión.</p>",
+                "text": "<p>Un lote de 1.000 rituales, dos bodegas propias y treinta días para cambiar de opinión.</p>",
                 "type_preset": "paragraph",
                 "alignment": "left",
                 "max_width": "normal",
@@ -2029,7 +2029,7 @@
         "b1_image": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/nativa-ventana.jpg",
+            "image": "shopify://shop_images/nativa-ventana-manana.jpg",
             "image_ratio": "portrait",
             "width": "48%",
             "custom_width": 100,

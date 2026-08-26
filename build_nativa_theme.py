@@ -13,17 +13,24 @@ Uso:
     python3 build_nativa_theme.py .        # <- aplica NATIVA
     git add -A && git commit -m "NATIVA" && git push
 
-Toca exactamente 5 archivos:
+Toca exactamente 6 archivos:
     config/settings_data.json    identidad: paleta, tipografías, logo, favicon
     assets/nativa.css            tokens de marca + movimiento (nuevo)
     snippets/stylesheets.liquid  engancha nativa.css
     templates/index.json         home reconstruida como funnel, con fotografía
+    sections/header-group.json   barra de anuncio en español
     layout/theme.liquid          prerender de las fichas de producto
 
 Las 9 fotos viven en Contenido -> Archivos de la tienda y se referencian
 como shopify://shop_images/<archivo>.jpg. No van en el repo: si se
 reemplaza un archivo por su versión definitiva desde el admin, la home
 la toma sola sin tocar código.
+
+    nativa-hero.jpg             nativa-textura.jpg
+    nativa-circulo.jpg          nativa-calma.jpg
+    nativa-frasco-rocio.jpg     nativa-frasco-aura.jpg
+    nativa-caja-ritual.jpg      nativa-manos-rocio.jpg
+    nativa-ventana-manana.jpg
 
 Todo lo demás queda como Horizon de fábrica, para que el diff sea legible.
 """
@@ -191,7 +198,7 @@ CSS = f"""/* ============================================================
 .nativa-muted {{ color: var(--text-secondary); font-size: var(--step--1); }}
 
 /* Barra de envio gratis. Sin cuenta regresiva ni "quedan 3": la
-   escasez del sitio son las 1.000 unidades reales del primer lote. */
+   escasez del sitio son los 1.000 rituales reales del primer lote. */
 .nativa-shipbar {{ background: var(--lino); color: var(--cacao);
   padding: var(--space-2xs) var(--space-s); font-size: var(--step--1); text-align: center; }}
 .nativa-shipbar strong {{ color: var(--terracota); font-weight: 600; }}
@@ -200,6 +207,35 @@ CSS = f"""/* ============================================================
    resenas inventadas (16 CFR 465). */
 .nativa-review-slot {{ border: 1px dashed var(--arena); padding: var(--space-m);
   color: var(--text-secondary); font-size: var(--step--1); text-align: center; }}
+
+/* Contenido de página: <details> como acordeón legible.
+   Horizon ya le pone cursor:pointer al <summary> pero le quita el
+   marcador nativo, asi que en /pages/test-de-piel la persona veia tres
+   frases sueltas y ninguna senal de que se abren. El signo hace el
+   trabajo que hacia el triangulito. */
+.page-content details, .rte details {{
+  border-block-end: 1px solid var(--arena);
+}}
+.page-content details summary, .rte details summary {{
+  gap: var(--space-s);
+  padding-block: var(--space-s);
+}}
+.page-content details summary::-webkit-details-marker,
+.rte details summary::-webkit-details-marker {{ display: none; }}
+.page-content details summary::before, .rte details summary::before {{
+  content: "+";
+  color: var(--terracota);
+  font-size: var(--step-1);
+  line-height: 1;
+  flex: 0 0 1ch;
+}}
+.page-content details[open] summary::before,
+.rte details[open] summary::before {{ content: "–"; }}
+.page-content details > *:not(summary),
+.rte details > *:not(summary) {{
+  padding-inline-start: calc(1ch + var(--space-s));
+  padding-block-end: var(--space-s);
+}}
 
 /* ============================================================
    MOVIMIENTO
@@ -231,10 +267,17 @@ CSS = f"""/* ============================================================
       animation-range: entry 8% entry 55%;
     }}
 
+    /* OJO con el selector. En una plantilla JSON, Shopify NO usa la clave
+       de la seccion como id: la prefija con el id del tema y queda
+       id="shopify-section-template--21971235307657__hero". Escribir
+       #shopify-section-hero no engancha nada y el movimiento se queda
+       mudo sin que nada falle a la vista. Por eso se ancla al final del
+       id con [id$="__hero"], que sobrevive a un cambio de tema. */
+
     /* El hero y la banda del lote NUNCA se animan: son lo primero que
        se pinta y el LCP es la metrica que mas pesa en la conversion. */
-    #shopify-section-hero .section-content-wrapper > *,
-    #shopify-section-lote .section-content-wrapper > * {{
+    [id$="__hero"] .section-content-wrapper > *,
+    [id$="__lote"] .section-content-wrapper > * {{
       animation: none;
       opacity: 1;
       transform: none;
@@ -244,29 +287,29 @@ CSS = f"""/* ============================================================
        y despues AURA, con el desfase escrito en el rango, no en un
        setTimeout. Se anima cada tarjeta y no el grupo que las contiene,
        para que las opacidades no se multipliquen. */
-    #shopify-section-productos .section-content-wrapper > .group-block,
-    #shopify-section-beneficios .section-content-wrapper > .group-block,
-    #shopify-section-escalera .section-content-wrapper > .group-block,
-    #shopify-section-ritual .section-content-wrapper > .group-block {{
+    [id$="__productos"] .section-content-wrapper > .group-block,
+    [id$="__beneficios"] .section-content-wrapper > .group-block,
+    [id$="__escalera"] .section-content-wrapper > .group-block,
+    [id$="__ritual"] .section-content-wrapper > .group-block {{
       animation: none; opacity: 1; transform: none;
     }}
-    #shopify-section-productos .layout-panel-flex--row > *,
-    #shopify-section-beneficios .layout-panel-flex--row > *,
-    #shopify-section-ritual .layout-panel-flex--row > *,
-    #shopify-section-escalera .layout-panel-flex--row > * {{
+    [id$="__productos"] .layout-panel-flex--row > *,
+    [id$="__beneficios"] .layout-panel-flex--row > *,
+    [id$="__ritual"] .layout-panel-flex--row > *,
+    [id$="__escalera"] .layout-panel-flex--row > * {{
       animation: nativa-reveal linear both;
       animation-timeline: view();
       animation-range: entry 8% entry 55%;
     }}
-    #shopify-section-productos .layout-panel-flex--row > *:nth-child(2),
-    #shopify-section-beneficios .layout-panel-flex--row > *:nth-child(2),
-    #shopify-section-ritual .layout-panel-flex--row > *:nth-child(2),
-    #shopify-section-escalera .layout-panel-flex--row > *:nth-child(2) {{
+    [id$="__productos"] .layout-panel-flex--row > *:nth-child(2),
+    [id$="__beneficios"] .layout-panel-flex--row > *:nth-child(2),
+    [id$="__ritual"] .layout-panel-flex--row > *:nth-child(2),
+    [id$="__escalera"] .layout-panel-flex--row > *:nth-child(2) {{
       animation-range: entry 14% entry 61%;
     }}
-    #shopify-section-beneficios .layout-panel-flex--row > *:nth-child(3),
-    #shopify-section-ritual .layout-panel-flex--row > *:nth-child(3),
-    #shopify-section-escalera .layout-panel-flex--row > *:nth-child(3) {{
+    [id$="__beneficios"] .layout-panel-flex--row > *:nth-child(3),
+    [id$="__ritual"] .layout-panel-flex--row > *:nth-child(3),
+    [id$="__escalera"] .layout-panel-flex--row > *:nth-child(3) {{
       animation-range: entry 20% entry 67%;
     }}
   }}
@@ -419,15 +462,24 @@ def home():
     # legible al tamano en que se muestran. Los renders limpios de estudio
     # dicen "Hydrating Milk Toner" y "Environmental Defense Serum 30 ml",
     # nombres y tamano viejos, y ninguno de esos entra a la tienda.
-    HERO     = "nativa-hero.jpg"      # rostro, luz calida — sin producto
-    ROCIO_F  = "nativa-rocio.jpg"     # frasco sobre piedra, etiqueta ilegible
-    AURA_F   = "nativa-aura.jpg"      # estuche + frasco, nombre correcto
-    RITUAL_F = "nativa-ritual.jpg"    # caja abriendose
-    MANOS    = "nativa-manos.jpg"     # manos y frasco
-    VENTANA  = "nativa-ventana.jpg"   # ventana, taza, producto al fondo
-    TEXTURA  = "nativa-textura.jpg"   # piel y cabello, gota
-    CIRCULO  = "nativa-circulo.jpg"   # dos mujeres — Primer Circulo
-    CALMA    = "nativa-calma.jpg"     # rostro en penumbra calida
+    #
+    # Los cinco archivos que muestran un frasco de cerca estan RETOCADOS:
+    # se les borro el descriptor viejo del render. Al tamano en que la home
+    # los muestra ese texto SI se lee, y decia cosas que hoy son falsas:
+    #   'HYDRATING MILK TONIC'  ->  ROCIO es un tonico lacteo, y en espanol
+    #   '100 ml' en AURA        ->  la spec confirmada es 50 ml
+    # El frasco queda con NATIVA · RITUALES DE NUESTRA TIERRA · nombre, que
+    # es lo unico que hoy es cierto. Llevan nombre propio para no pisar los
+    # originales sin retocar, que siguen en Archivos hasta que se borren.
+    HERO     = "nativa-hero.jpg"            # rostro, luz calida — sin producto
+    TEXTURA  = "nativa-textura.jpg"         # piel y cabello, gota
+    CIRCULO  = "nativa-circulo.jpg"         # dos mujeres — Primer Circulo
+    CALMA    = "nativa-calma.jpg"           # rostro en penumbra calida
+    ROCIO_F  = "nativa-frasco-rocio.jpg"    # RETOCADA
+    AURA_F   = "nativa-frasco-aura.jpg"     # RETOCADA
+    RITUAL_F = "nativa-caja-ritual.jpg"     # RETOCADA
+    MANOS    = "nativa-manos-rocio.jpg"     # RETOCADA
+    VENTANA  = "nativa-ventana-manana.jpg"  # RETOCADA
 
     # Velo sobre fotografia: 70% de cacao. No es estetica, es el unico
     # modo de garantizar AA sobre CUALQUIER pixel. El autochequeo lo mide
@@ -455,9 +507,20 @@ def home():
         ]),
     ])
 
-    # 2 · Escasez honesta: el MOQ real, no un contador falso.
+    # 2 · Escasez honesta: el lote real, no un contador falso.
+    #     LA CIFRA: 1.000 rituales = 500 por bodega = 1.000 ROCÍO + 1.000 AURA
+    #     = 2.000 frascos. Se dice "rituales" y no "unidades" a propósito:
+    #     un ritual son dos frascos, y "1.000 unidades" se leía como 1.000
+    #     frascos, que es la mitad. Coincide exactamente con el inventario
+    #     cargado en Shopify (400 sets + 100 + 100 por bodega).
+    #     ORIGEN: decisión de Diego, 26/08/2026. NO sale de los documentos:
+    #     Planeación y Metas §7.3 presupuesta 500 u de ROCÍO y deja el batch
+    #     de AURA como "pendiente — requiere cotización 100 ml", y Resumen de
+    #     Negocio §10 fija el MOQ objetivo en 350–500 u. Si la orden de compra
+    #     final sale distinta, ESTA LÍNEA Y EL FAQ SE CORRIGEN ANTES DE ABRIR
+    #     LA TIENDA: es una afirmación de escasez pública.
     S["lote"] = SECTION(gap=8, halign='center', pad=(14, 14), bg=LINO, children=[
-        T('<p>Primer lote limitado a 1.000 unidades</p>', 'h6', 'center', 'none', color=TERRA),
+        T('<p>Primer lote limitado a 1.000 rituales</p>', 'h6', 'center', 'none', color=TERRA),
     ])
 
     # 3 · Los dos pasos, con cara. Antes la home nunca mostraba el producto:
@@ -651,7 +714,7 @@ def home():
             fila('¿Reemplaza al protector solar?',
                  'No, y desconfía de quien te diga lo contrario. AURA acompaña la luminosidad y la '
                  'defensa frente al estrés ambiental, pero el SPF es un producto aparte y no negociable.'),
-            fila('¿Por qué solo 1.000 unidades?',
+            fila('¿Por qué solo 1.000 rituales?',
                  'El primer lote son 500 rituales en Australia y 500 en Colombia. No producimos de más '
                  'para poder cuidar la fórmula. Cuando se agote, el siguiente lote toma entre seis y '
                  'ocho semanas.'),
@@ -671,7 +734,7 @@ def home():
               pad=(48, 48), children=[
             T('<p>Los dos pasos · ROCÍO 120 ml + AURA 50 ml</p>', 'h6', 'left', 'none', color=TERRA),
             T('<p>Empieza tu ritual</p>', 'h2', 'left', 'normal'),
-            T('<p>Un lote de 1.000 unidades, dos bodegas propias y treinta días para '
+            T('<p>Un lote de 1.000 rituales, dos bodegas propias y treinta días para '
               'cambiar de opinión.</p>', 'paragraph', 'left', 'normal'),
             BTN('Quiero mi Ritual', 'shopify://products/el-ritual'),
             T('<p>Envío gratis · 30 días de garantía · Pago seguro</p>', 'h6', 'left', 'none'),
@@ -776,7 +839,47 @@ def verificar_contraste(doc, verbose=True):
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# 5 · PRERENDER  →  layout/theme.liquid
+# 5 · BARRA DE ANUNCIO  →  sections/header-group.json
+#     Dos mensajes que rotan. Los dos son verdad en LOS CUATRO mercados:
+#     el umbral de envío gratis está puesto por debajo del precio de El
+#     Ritual en AUD, COP, EUR y USD, así que "envío gratis en El Ritual"
+#     no es una promesa que se rompa al cambiar de moneda. Por eso no
+#     lleva cifra: una cifra en dólares australianos es falsa en Bogotá.
+# ═══════════════════════════════════════════════════════════════════════════
+ANUNCIOS = [
+    "Envío gratis en El Ritual · 30 días de garantía",
+    "Primer lote limitado a 1.000 rituales",
+]
+
+def aplicar_encabezado(root):
+    p = os.path.join(root, 'sections/header-group.json')
+    src = open(p, encoding='utf-8').read()
+    head = src[:src.index('{')]
+    data = json.loads(src[src.index('{'):], object_pairs_hook=collections.OrderedDict)
+
+    for clave, sec in data.get('sections', {}).items():
+        if sec.get('type') != 'header-announcements':
+            continue
+        modelo = next(iter(sec['blocks'].values()), None)
+        base = dict(modelo['settings']) if modelo else {
+            "link": "", "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem", "weight": "", "letter_spacing": "normal",
+            "case": "none"}
+        bloques, orden = collections.OrderedDict(), []
+        for i, texto in enumerate(ANUNCIOS):
+            k = f"anuncio_nativa_{i}"
+            bloques[k] = {"type": "_announcement",
+                          "settings": {**base, "text": texto},
+                          "blocks": {}}
+            orden.append(k)
+        sec['blocks'], sec['block_order'] = bloques, orden
+
+    open(p, 'w', encoding='utf-8').write(head + json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    return p
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# 6 · PRERENDER  →  layout/theme.liquid
 #     Vale mas que cualquier efecto visual de esta lista: el navegador deja
 #     lista la ficha de producto antes de que la persona haga clic, y la
 #     transicion ocurre entre dos documentos ya pintados. Ray-Ban midio el
@@ -807,7 +910,7 @@ def main(root='.'):
     if faltan:
         sys.exit(f"No parece un tema Horizon: faltan {faltan}")
     tocados = [aplicar_identidad(root), *aplicar_css(root),
-               aplicar_home(root), aplicar_layout(root)]
+               aplicar_home(root), aplicar_encabezado(root), aplicar_layout(root)]
     print("NATIVA aplicado sobre Horizon. Archivos escritos:")
     for t in tocados:
         print("  ", os.path.relpath(t, root))

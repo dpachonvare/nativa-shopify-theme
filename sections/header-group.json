@@ -14,10 +14,23 @@
     "header_announcements_9jGBFp": {
       "type": "header-announcements",
       "blocks": {
-        "announcement_BxgCk9": {
+        "anuncio_nativa_0": {
           "type": "_announcement",
           "settings": {
-            "text": "Welcome to our store",
+            "text": "Envío gratis en El Ritual · 30 días de garantía",
+            "link": "",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none"
+          },
+          "blocks": {}
+        },
+        "anuncio_nativa_1": {
+          "type": "_announcement",
+          "settings": {
+            "text": "Primer lote limitado a 1.000 rituales",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
@@ -29,7 +42,8 @@
         }
       },
       "block_order": [
-        "announcement_BxgCk9"
+        "anuncio_nativa_0",
+        "anuncio_nativa_1"
       ],
       "name": "t:names.announcement_bar",
       "settings": {

@@ -57,7 +57,7 @@
 .nativa-muted { color: var(--text-secondary); font-size: var(--step--1); }
 
 /* Barra de envio gratis. Sin cuenta regresiva ni "quedan 3": la
-   escasez del sitio son las 1.000 unidades reales del primer lote. */
+   escasez del sitio son los 1.000 rituales reales del primer lote. */
 .nativa-shipbar { background: var(--lino); color: var(--cacao);
   padding: var(--space-2xs) var(--space-s); font-size: var(--step--1); text-align: center; }
 .nativa-shipbar strong { color: var(--terracota); font-weight: 600; }
@@ -66,6 +66,35 @@
    resenas inventadas (16 CFR 465). */
 .nativa-review-slot { border: 1px dashed var(--arena); padding: var(--space-m);
   color: var(--text-secondary); font-size: var(--step--1); text-align: center; }
+
+/* Contenido de página: <details> como acordeón legible.
+   Horizon ya le pone cursor:pointer al <summary> pero le quita el
+   marcador nativo, asi que en /pages/test-de-piel la persona veia tres
+   frases sueltas y ninguna senal de que se abren. El signo hace el
+   trabajo que hacia el triangulito. */
+.page-content details, .rte details {
+  border-block-end: 1px solid var(--arena);
+}
+.page-content details summary, .rte details summary {
+  gap: var(--space-s);
+  padding-block: var(--space-s);
+}
+.page-content details summary::-webkit-details-marker,
+.rte details summary::-webkit-details-marker { display: none; }
+.page-content details summary::before, .rte details summary::before {
+  content: "+";
+  color: var(--terracota);
+  font-size: var(--step-1);
+  line-height: 1;
+  flex: 0 0 1ch;
+}
+.page-content details[open] summary::before,
+.rte details[open] summary::before { content: "–"; }
+.page-content details > *:not(summary),
+.rte details > *:not(summary) {
+  padding-inline-start: calc(1ch + var(--space-s));
+  padding-block-end: var(--space-s);
+}
 
 /* ============================================================
    MOVIMIENTO
@@ -97,10 +126,17 @@
       animation-range: entry 8% entry 55%;
     }
 
+    /* OJO con el selector. En una plantilla JSON, Shopify NO usa la clave
+       de la seccion como id: la prefija con el id del tema y queda
+       id="shopify-section-template--21971235307657__hero". Escribir
+       #shopify-section-hero no engancha nada y el movimiento se queda
+       mudo sin que nada falle a la vista. Por eso se ancla al final del
+       id con [id$="__hero"], que sobrevive a un cambio de tema. */
+
     /* El hero y la banda del lote NUNCA se animan: son lo primero que
        se pinta y el LCP es la metrica que mas pesa en la conversion. */
-    #shopify-section-hero .section-content-wrapper > *,
-    #shopify-section-lote .section-content-wrapper > * {
+    [id$="__hero"] .section-content-wrapper > *,
+    [id$="__lote"] .section-content-wrapper > * {
       animation: none;
       opacity: 1;
       transform: none;
@@ -110,29 +146,29 @@
        y despues AURA, con el desfase escrito en el rango, no en un
        setTimeout. Se anima cada tarjeta y no el grupo que las contiene,
        para que las opacidades no se multipliquen. */
-    #shopify-section-productos .section-content-wrapper > .group-block,
-    #shopify-section-beneficios .section-content-wrapper > .group-block,
-    #shopify-section-escalera .section-content-wrapper > .group-block,
-    #shopify-section-ritual .section-content-wrapper > .group-block {
+    [id$="__productos"] .section-content-wrapper > .group-block,
+    [id$="__beneficios"] .section-content-wrapper > .group-block,
+    [id$="__escalera"] .section-content-wrapper > .group-block,
+    [id$="__ritual"] .section-content-wrapper > .group-block {
       animation: none; opacity: 1; transform: none;
     }
-    #shopify-section-productos .layout-panel-flex--row > *,
-    #shopify-section-beneficios .layout-panel-flex--row > *,
-    #shopify-section-ritual .layout-panel-flex--row > *,
-    #shopify-section-escalera .layout-panel-flex--row > * {
+    [id$="__productos"] .layout-panel-flex--row > *,
+    [id$="__beneficios"] .layout-panel-flex--row > *,
+    [id$="__ritual"] .layout-panel-flex--row > *,
+    [id$="__escalera"] .layout-panel-flex--row > * {
       animation: nativa-reveal linear both;
       animation-timeline: view();
       animation-range: entry 8% entry 55%;
     }
-    #shopify-section-productos .layout-panel-flex--row > *:nth-child(2),
-    #shopify-section-beneficios .layout-panel-flex--row > *:nth-child(2),
-    #shopify-section-ritual .layout-panel-flex--row > *:nth-child(2),
-    #shopify-section-escalera .layout-panel-flex--row > *:nth-child(2) {
+    [id$="__productos"] .layout-panel-flex--row > *:nth-child(2),
+    [id$="__beneficios"] .layout-panel-flex--row > *:nth-child(2),
+    [id$="__ritual"] .layout-panel-flex--row > *:nth-child(2),
+    [id$="__escalera"] .layout-panel-flex--row > *:nth-child(2) {
       animation-range: entry 14% entry 61%;
     }
-    #shopify-section-beneficios .layout-panel-flex--row > *:nth-child(3),
-    #shopify-section-ritual .layout-panel-flex--row > *:nth-child(3),
-    #shopify-section-escalera .layout-panel-flex--row > *:nth-child(3) {
+    [id$="__beneficios"] .layout-panel-flex--row > *:nth-child(3),
+    [id$="__ritual"] .layout-panel-flex--row > *:nth-child(3),
+    [id$="__escalera"] .layout-panel-flex--row > *:nth-child(3) {
       animation-range: entry 20% entry 67%;
     }
   }
